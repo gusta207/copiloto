@@ -17,13 +17,11 @@ foto() { # nome, cena, aparência (1 dia, 2 noite), espera
   xcrun simctl launch --terminate-running-process $id $app -cena $2 -aparencia $3 -AppleLanguages "(pt-BR)" -AppleLocale pt_BR > /dev/null
   sleep $4; xcrun simctl io $id screenshot saida/$1.png > /dev/null 2>&1; echo $1
 }
-foto aquecer inicio 2 25
-foto inicio-n inicio 2 14; foto inicio-d inicio 1 14
-foto busca busca 2 16; foto previa-n previa 2 18; foto previa-d previa 1 18
-foto rota-n rota 2 26; sleep 25; xcrun simctl io $id screenshot saida/rota-n2.png; foto rota-d rota 1 26
+foto aquecer inicio 2 20
+foto rota-n rota 2 24; sleep 22; xcrun simctl io $id screenshot saida/rota-n2.png; foto rota-d rota 1 30
+foto previa-n previa 2 15
 # passeio de verdade: o simulador anda pela cidade e o GPS do app acompanha
 xcrun simctl location $id start --speed=13 --interval=1 -5.0892,-42.8016 -5.0861,-42.8024 -5.0835,-42.8010 -5.0800,-42.7985
 foto livre livre 2 32; xcrun simctl location $id set -5.0892,-42.8016
-foto passeios passeios 2 12; foto tudo tudo 2 12; foto passeios-d passeios 1 12
-foto resumo resumo 2 16; foto analise analise 2 16; foto enviar enviar 2 20; foto ajustes ajustes 2 11; foto ajustes-d ajustes 1 11
+foto inicio-d inicio 1 12; foto resumo resumo 2 14; foto enviar enviar 2 16; foto ajustes ajustes 2 10
 cp ~/Library/Logs/DiagnosticReports/Copiloto*.ips saida/ 2>/dev/null || true

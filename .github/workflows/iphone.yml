@@ -8,7 +8,7 @@ concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
   app:
     runs-on: ${{ matrix.maquina }}
-    strategy: { fail-fast: false, matrix: { maquina: [macos-15, macos-26, macos-15-intel] } } # as máquinas de Mac faltam às vezes: a primeira que chegar faz
+    strategy: { fail-fast: false, matrix: { maquina: [macos-15, macos-26] } } # as máquinas de Mac faltam às vezes: a primeira que chegar faz
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -28,13 +28,18 @@ jobs:
           zip -qr saida/Copiloto.ipa Payload
           ls -la saida Payload/Copiloto.app
           plutil -p Payload/Copiloto.app/Info.plist
+      - name: Publicar o app
+        run: |
+          git push -q origin --delete "feito-${{ github.run_id }}" || true
+          cp -r saida pronto && cd pronto && git init -q -b pronto && git add -A
+          git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "App de ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pronto
       - name: Fotografar as telas
         run: bash fotos.sh
       - name: Guardar o resultado no ramo "saida"
         if: always()
         run: |
           test -d saida || exit 0
-          git push -q origin --delete "feito-${{ github.run_id }}" || true
           cd saida && git init -q -b saida && git add -A
           git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Resultado de ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" saida
