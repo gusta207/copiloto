@@ -7,7 +7,11 @@ import Nucleo
 struct TelaPasseios: View {
     @EnvironmentObject private var c: Central
     @Environment(\.dismiss) private var fechar
-    @State private var periodo = Cena.periodo, atras = 0, lista: [Passeio] = [], barra: Int?, conta = Conta([], .semana, 0, Date())
+    @State private var periodo = Cena.periodo
+    @State private var atras = 0
+    @State private var lista: [Passeio] = []
+    @State private var barra: Int?
+    @State private var conta = Conta([], .semana, 0, Date())
 
     var body: some View {
         NavigationStack {
@@ -112,7 +116,13 @@ struct TelaResumo: View {
     @Environment(\.dismiss) private var volta
     let id: String
     var fechar: (() -> Void)?
-    @State private var p: Passeio?, analise = Cena.analise, onde: Double?, enviar = Cena.enviar, renomear = false, nome = "", apagar = false
+    @State private var p: Passeio?
+    @State private var analise = Cena.analise
+    @State private var onde: Double?
+    @State private var enviar = Cena.enviar
+    @State private var renomear = false
+    @State private var nome = ""
+    @State private var apagar = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -212,7 +222,12 @@ struct TelaEnvio: View {
     @EnvironmentObject private var c: Central
     @Environment(\.dismiss) private var fechar
     let p: Passeio
-    @State private var tipo = Tipo.mapa, fundo: UIImage?, foto: UIImage?, item: PhotosPickerItem?, pontos: [[CGPoint]] = [], pronta: URL?
+    @State private var tipo = Tipo.mapa
+    @State private var fundo: UIImage?
+    @State private var foto: UIImage?
+    @State private var item: PhotosPickerItem?
+    @State private var pontos: [[CGPoint]] = []
+    @State private var pronta: URL?
     @AppStorage("esconderPontas") private var esconder = true
 
     private var trechos: [[Ponto]] { esconder ? p.semPontas() : p.trechos.map { $0.map(\.onde) } }

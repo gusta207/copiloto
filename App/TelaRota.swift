@@ -4,8 +4,11 @@ import Nucleo
 /// Durante a viagem: a manobra em cima, os números embaixo e poucos botões, todos grandes.
 struct TelaRota: View {
     @EnvironmentObject private var c: Central
-    @Binding var seguindo: Bool, topo: CGFloat, base: CGFloat
-    @State private var marcar = false, sair = false
+    @Binding var seguindo: Bool
+    @Binding var topo: CGFloat
+    @Binding var base: CGFloat
+    @State private var marcar = false
+    @State private var sair = false
 
     private var k: Cerebro { c.cerebro }
     private var p: Pacote { k.ultimo ?? Pacote() }

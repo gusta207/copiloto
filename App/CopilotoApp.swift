@@ -19,9 +19,16 @@ struct CopilotoApp: App {
 struct Raiz: View {
     enum Passo: Equatable { case inicio, busca(String?), alfinete(String?), previa(Lugar) }
     @EnvironmentObject private var c: Central
-    @State private var passo = Passo.inicio, passeios = false, ajustes = false, resumo: Resumido?
-    @State private var caminhos: [Rota] = [], escolhido = 0
-    @State private var centro = Ponto(-5.09, -42.80), seguindo = true, topo: CGFloat = 80, base: CGFloat = 260
+    @State private var passo = Passo.inicio
+    @State private var passeios = false
+    @State private var ajustes = false
+    @State private var resumo: Resumido?
+    @State private var caminhos: [Rota] = []
+    @State private var escolhido = 0
+    @State private var centro = Ponto(-5.09, -42.80)
+    @State private var seguindo = true
+    @State private var topo: CGFloat = 80
+    @State private var base: CGFloat = 260
     struct Resumido: Identifiable { let id: String }
 
     var body: some View {
@@ -88,7 +95,8 @@ extension View {
 
 struct Inicio: View {
     @EnvironmentObject private var c: Central
-    @Binding var seguindo: Bool, base: CGFloat
+    @Binding var seguindo: Bool
+    @Binding var base: CGFloat
     let abrir: (Raiz.Passo) -> Void, passeios: () -> Void, ajustes: () -> Void
 
     var body: some View {
@@ -147,7 +155,10 @@ struct Inicio: View {
 struct Busca: View {
     @EnvironmentObject private var c: Central
     let alvo: String?, voltar: () -> Void, alfinete: () -> Void, escolheu: (Lugar) -> Void
-    @State private var texto = Cena.busca, daqui: [Lugar] = [], daApple: [Lugar] = [], buscando = false
+    @State private var texto = Cena.busca
+    @State private var daqui: [Lugar] = []
+    @State private var daApple: [Lugar] = []
+    @State private var buscando = false
     @FocusState private var foco: Bool
 
     var body: some View {
@@ -226,9 +237,15 @@ struct Alfinete: View {
 struct Previa: View {
     @EnvironmentObject private var c: Central
     let lugar: Lugar
-    @Binding var caminhos: [Rota], escolhido: Int, topo: CGFloat, base: CGFloat
+    @Binding var caminhos: [Rota]
+    @Binding var escolhido: Int
+    @Binding var topo: CGFloat
+    @Binding var base: CGFloat
     let voltar: () -> Void
-    @State private var problema: String?, tentativa = 0, salvando = false, nome = ""
+    @State private var problema: String?
+    @State private var tentativa = 0
+    @State private var salvando = false
+    @State private var nome = ""
 
     var body: some View {
         VStack {

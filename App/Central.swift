@@ -16,7 +16,7 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
     private var modo = ModoGps.desligado, pedindo = false, ativo = true, relogio: Timer?
     private var modelo: Task<String, Error>?
 
-    static func recurso(_ nome: String, _ tipo: String) -> Data { Bundle.main.url(forResource: nome, withExtension: tipo).flatMap { try? Data(contentsOf: $0) } ?? Data() }
+    nonisolated static func recurso(_ nome: String, _ tipo: String) -> Data { Bundle.main.url(forResource: nome, withExtension: tipo).flatMap { try? Data(contentsOf: $0) } ?? Data() }
 
     override init() {
         let casa = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent(Cena.pasta)
