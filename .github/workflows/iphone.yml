@@ -3,7 +3,7 @@ on:
   push: { branches: [main] }
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
   app:
@@ -25,10 +25,11 @@ jobs:
           zip -qr saida/Copiloto.ipa Payload
           ls -la saida Payload/Copiloto.app
           plutil -p Payload/Copiloto.app/Info.plist
-      - uses: actions/upload-artifact@v4
-        with: { name: Copiloto, path: saida/Copiloto.ipa }
       - name: Fotografar as telas
         run: bash fotos.sh
-      - uses: actions/upload-artifact@v4
+      - name: Guardar o resultado no ramo "saida"
         if: always()
-        with: { name: telas, path: saida }
+        run: |
+          cd saida && git init -q -b saida && git add -A
+          git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Resultado de ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" saida
