@@ -8,14 +8,12 @@ concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
   app:
     runs-on: ${{ matrix.maquina }}
-    strategy: { fail-fast: false, matrix: { maquina: [macos-15, macos-26] } } # as máquinas de Mac faltam às vezes: a primeira que chegar faz
+    strategy: { fail-fast: false, matrix: { maquina: [macos-15, macos-26, macos-15-intel] } } # os Macs faltam às vezes: vale o que chegar
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Preparar
         run: |
-          git ls-remote --exit-code origin "refs/heads/feito-${{ github.run_id }}" && exit 1
-          git push -q origin "HEAD:refs/heads/feito-${{ github.run_id }}"
           xcodebuild -version
           brew install xcodegen
           xcodegen
@@ -30,14 +28,14 @@ jobs:
           plutil -p Payload/Copiloto.app/Info.plist
       - name: Publicar o app
         run: |
-          git push -q origin --delete "feito-${{ github.run_id }}" || true
           cp -r saida pronto && cd pronto && git init -q -b pronto && git add -A
           git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "App de ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pronto
       - name: Fotografar as telas
+        if: matrix.maquina != 'macos-15-intel' # lento demais para o simulador
         run: bash fotos.sh
       - name: Guardar o resultado no ramo "saida"
-        if: always()
+        if: always() && matrix.maquina != 'macos-15-intel'
         run: |
           test -d saida || exit 0
           cd saida && git init -q -b saida && git add -A
