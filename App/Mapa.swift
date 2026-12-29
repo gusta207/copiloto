@@ -1,0 +1,219 @@
+import MapKit
+import Nucleo
+import SwiftUI
+
+extension Ponto { var coord: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: lat, longitude: lon) } }
+
+private final class Linha: MKPolyline { var cor = UIColor.rota, largura: CGFloat = 7 }
+private final class Marcador: NSObject, MKAnnotation {
+    enum Tipo: Equatable { case eu, destino, inicio, fim, cursor, aviso(Marca) }
+    @objc dynamic var coordinate: CLLocationCoordinate2D
+    let tipo: Tipo
+    init(_ t: Tipo, _ c: Ponto) { tipo = t; coordinate = c.coord }
+}
+
+/// O que o mapa mostra agora.
+struct Quadro {
+    enum Seguir { case nao, norte, direcao }
+    var eu: Ponto?, rumo = 0, kmh = 0, seguir = Seguir.nao
+    var caminhos: [Rota] = [], escolhido = 0, destino: Ponto?
+    /// Próxima curva, em branco sobre a rota: posição em metros.
+    var curva: Double?
+    var tracado: [[Ponto]] = [], cursor: Ponto?
+    var avisos: [Marca] = []
+    /// Espaço coberto pelos painéis.
+    var topo: CGFloat = 80, base: CGFloat = 80
+}
+
+struct Mapa: UIViewRepresentable {
+    let q: Quadro
+    var mexeu: () -> Void = {}
+    var segurou: ((Ponto) -> Void)?
+    var centro: ((Ponto) -> Void)?
+
+    func makeCoordinator() -> Dono { Dono() }
+
+    func makeUIView(context c: Context) -> MKMapView {
+        let m = MKMapView()
+        let f = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
+        f.pointOfInterestFilter = MKPointOfInterestFilter(including: [.gasStation, .hospital, .police])
+        m.preferredConfiguration = f
+        m.showsCompass = false
+        m.delegate = c.coordinator
+        m.setRegion(MKCoordinateRegion(center: (q.eu ?? Ponto(-5.09, -42.80)).coord, latitudinalMeters: 1500, longitudinalMeters: 1500), animated: false)
+        let g = UILongPressGestureRecognizer(target: c.coordinator, action: #selector(Dono.segurou(_:)))
+        m.addGestureRecognizer(g)
+        return m
+    }
+
+    func updateUIView(_ m: MKMapView, context c: Context) { c.coordinator.dono = self; c.coordinator.atualizar(m, q) }
+
+    @MainActor final class Dono: NSObject, @preconcurrency MKMapViewDelegate {
+        var dono: Mapa?
+        private var eu: Marcador?, desenho = "", enquadrado = "", feitos: [Marcador] = [], cursor: Marcador?, avisos: [Marca] = [], visiveis: [Marcador] = [], rumo = 0, curvaFeita: Double?, curva: Linha?
+
+        @objc func segurou(_ g: UILongPressGestureRecognizer) {
+            guard g.state == .began, let m = g.view as? MKMapView else { return }
+            let c = m.convert(g.location(in: m), toCoordinateFrom: m)
+            dono?.segurou?(Ponto(c.latitude, c.longitude))
+        }
+
+        func atualizar(_ m: MKMapView, _ q: Quadro) {
+            desenhar(m, q)
+            if q.avisos.count != avisos.count || q.avisos.last != avisos.last { avisos = q.avisos; mostrarAvisos(m) }
+            guard let p = q.eu else { return }
+            rumo = q.rumo
+            let novo = eu == nil
+            if novo { let e = Marcador(.eu, p); eu = e; m.addAnnotation(e) }
+            // Um segundo de animação, o intervalo do GPS: a moto desliza em vez de pular.
+            let salto = Ponto.metros(p, Ponto(eu!.coordinate.latitude, eu!.coordinate.longitude))
+            let anda = { self.eu!.coordinate = p.coord; if q.seguir != .nao { m.camera = self.camera(q, p, m) } }
+            if novo || salto > 400 { anda() } else { UIView.animate(withDuration: 1, delay: 0, options: [.curveLinear, .allowUserInteraction, .beginFromCurrentState], animations: anda) }
+            girar(m)
+        }
+
+        private func camera(_ q: Quadro, _ p: Ponto, _ m: MKMapView) -> MKMapCamera {
+            let livre = Double(q.topo - q.base) / 2 // o meio da parte que os painéis não cobrem
+            if q.seguir == .norte {
+                let d = 1500.0, porPonto = 2 * d * tan(15 * .pi / 180) / Double(max(1, m.bounds.height))
+                return MKMapCamera(lookingAtCenter: Ponto(p.lat + livre * porPonto / 111195, p.lon).coord, fromDistance: d, pitch: 0, heading: 0)
+            }
+            let d = q.kmh > 70 ? 900.0 : q.kmh > 45 ? 650 : 480, a = Double(q.rumo) * .pi / 180, frente = d * 0.2
+            return MKMapCamera(lookingAtCenter: Ponto(p.lat + cos(a) * frente / 111195, p.lon + sin(a) * frente / 111195 / cos(p.lat * .pi / 180)).coord, fromDistance: d, pitch: 50, heading: Double(q.rumo))
+        }
+
+        private func desenhar(_ m: MKMapView, _ q: Quadro) {
+            let id = q.caminhos.map { "\(ObjectIdentifier($0))" }.joined() + "|\(q.escolhido)|\(q.tracado.count)|\(q.tracado.last?.count ?? 0)|\(q.destino.map { "\($0.lat),\($0.lon)" } ?? "")"
+            if id != desenho {
+                desenho = id
+                m.removeOverlays(m.overlays); m.removeAnnotations(feitos)
+                feitos = []; curva = nil; curvaFeita = nil
+                func risca(_ p: [Ponto], _ cor: UIColor, _ l: CGFloat) { let c = p.map(\.coord), x = Linha(coordinates: c, count: c.count); x.cor = cor; x.largura = l; m.addOverlay(x, level: .aboveRoads) }
+                let ordem = q.caminhos.indices.filter { $0 != q.escolhido } + q.caminhos.indices.filter { $0 == q.escolhido }
+                for i in ordem { let s = i == q.escolhido; if s { risca(q.caminhos[i].pontos, UIColor(0x0B4FA8), 11) }; risca(q.caminhos[i].pontos, s ? .rota : .systemGray, s ? 7.5 : 6) }
+                for t in q.tracado { risca(t, UIColor(0x0B4FA8), 9); risca(t, .rota, 6) }
+                if let d = q.destino { feitos.append(Marcador(.destino, d)) }
+                if let a = q.tracado.first?.first, let b = q.tracado.last?.last { feitos += [Marcador(.inicio, a), Marcador(.fim, b)] }
+                m.addAnnotations(feitos)
+                if q.seguir == .nao && id != enquadrado { enquadrado = id; enquadrar(m, q) }
+            }
+            if q.curva != curvaFeita {
+                curvaFeita = q.curva
+                if let c = curva { m.removeOverlay(c); curva = nil }
+                if let c = q.curva, let r = q.caminhos.first {
+                    let p = stride(from: max(0, c - 35), through: min(r.total, c + 35), by: 5).map { r.ponto($0).coord }
+                    if p.count > 1 { let x = Linha(coordinates: p, count: p.count); x.cor = .white; x.largura = 4.5; curva = x; m.addOverlay(x, level: .aboveRoads) }
+                }
+            }
+            if let c = q.cursor { if let k = cursor { k.coordinate = c.coord } else { let k = Marcador(.cursor, c); cursor = k; m.addAnnotation(k) } }
+            else if let k = cursor { m.removeAnnotation(k); cursor = nil }
+        }
+
+        private func enquadrar(_ m: MKMapView, _ q: Quadro) {
+            let p = (q.caminhos.flatMap(\.pontos) + q.tracado.flatMap { $0 }).map { MKMapPoint($0.coord) }
+            guard let a = p.first else { return }
+            let r = p.reduce(MKMapRect(origin: a, size: MKMapSize(width: 1, height: 1))) { $0.union(MKMapRect(origin: $1, size: MKMapSize(width: 1, height: 1))) }
+            // Depois que o mapa tiver tamanho; antes disso o enquadramento sai errado.
+            DispatchQueue.main.async { m.setVisibleMapRect(r, edgePadding: UIEdgeInsets(top: q.topo + 30, left: 36, bottom: q.base + 24, right: 36), animated: false) }
+        }
+
+        /// Só os que cabem na tela, e com o mapa aproximado.
+        private func mostrarAvisos(_ m: MKMapView) {
+            let r = m.region
+            var quer: [Marca] = []
+            if r.span.latitudeDelta < 0.045 {
+                quer = Array(avisos.lazy.filter { abs($0.onde.lat - r.center.latitude) < r.span.latitudeDelta * 0.6 && abs($0.onde.lon - r.center.longitude) < r.span.longitudeDelta * 0.6 }.prefix(60))
+            }
+            let sai = visiveis.filter { v in !quer.contains { v.tipo == .aviso($0) } }
+            m.removeAnnotations(sai)
+            visiveis.removeAll { v in sai.contains { $0 === v } }
+            let entra = quer.filter { a in !visiveis.contains { $0.tipo == .aviso(a) } }.map { Marcador(.aviso($0), $0.onde) }
+            visiveis += entra
+            m.addAnnotations(entra)
+        }
+
+        private func girar(_ m: MKMapView) { if let e = eu { m.view(for: e)?.transform = CGAffineTransform(rotationAngle: (Double(rumo) - m.camera.heading) * .pi / 180) } }
+
+        func mapViewDidChangeVisibleRegion(_ m: MKMapView) { girar(m) }
+        func mapView(_ m: MKMapView, regionWillChangeAnimated a: Bool) {
+            if m.subviews.first?.gestureRecognizers?.contains(where: { $0.state == .began || $0.state == .changed }) ?? false { dono?.mexeu() }
+        }
+        func mapView(_ m: MKMapView, regionDidChangeAnimated a: Bool) {
+            mostrarAvisos(m)
+            dono?.centro?(Ponto(m.centerCoordinate.latitude, m.centerCoordinate.longitude))
+        }
+
+        func mapView(_ m: MKMapView, rendererFor o: MKOverlay) -> MKOverlayRenderer {
+            guard let l = o as? Linha else { return MKOverlayRenderer(overlay: o) }
+            let r = MKPolylineRenderer(polyline: l)
+            r.strokeColor = l.cor; r.lineWidth = l.largura; r.lineCap = .round; r.lineJoin = .round
+            return r
+        }
+
+        func mapView(_ m: MKMapView, viewFor a: MKAnnotation) -> MKAnnotationView? {
+            guard let k = a as? Marcador else { return nil }
+            let v = MKAnnotationView(annotation: a, reuseIdentifier: nil)
+            v.image = Desenho.marcador(k.tipo)
+            v.displayPriority = .required
+            v.isEnabled = false
+            switch k.tipo {
+            case .eu: v.zPriority = .max
+            case .destino: v.centerOffset = CGPoint(x: 0, y: -22); v.zPriority = .defaultSelected
+            case .aviso: v.zPriority = .min
+            default: v.zPriority = .defaultSelected
+            }
+            return v
+        }
+    }
+
+    @MainActor private enum Desenho {
+        static func figura(_ t: CGSize, _ f: @escaping (CGContext) -> Void) -> UIImage { UIGraphicsImageRenderer(size: t).image { f($0.cgContext) } }
+        static func simbolo(_ n: String, _ tam: CGFloat, _ cor: UIColor) -> UIImage? {
+            UIImage(systemName: n, withConfiguration: UIImage.SymbolConfiguration(pointSize: tam, weight: .bold))?.withTintColor(cor, renderingMode: .alwaysOriginal)
+        }
+        static func bola(_ t: CGFloat, _ cor: UIColor, _ borda: CGFloat = 3, _ dentro: UIImage? = nil) -> UIImage {
+            figura(CGSize(width: t + 6, height: t + 6)) { g in
+                let r = CGRect(x: 3, y: 3, width: t, height: t)
+                g.setShadow(offset: .zero, blur: 3, color: UIColor.black.withAlphaComponent(0.4).cgColor)
+                UIColor.white.setFill(); g.fillEllipse(in: r)
+                g.setShadow(offset: .zero, blur: 0)
+                cor.setFill(); g.fillEllipse(in: r.insetBy(dx: borda, dy: borda))
+                if let d = dentro { d.draw(at: CGPoint(x: r.midX - d.size.width / 2, y: r.midY - d.size.height / 2)) }
+            }
+        }
+        static func marcador(_ t: Marcador.Tipo) -> UIImage {
+            switch t {
+            case .eu: return bola(42, .ambar, 3.5, simbolo("location.north.fill", 21, .sobreAmbar))
+            case .inicio: return bola(20, UIColor(0x34B35F))
+            case .fim: return bola(20, UIColor(0xE5484D))
+            case .cursor: return bola(20, .ambar)
+            case .destino:
+                return figura(CGSize(width: 40, height: 48)) { g in
+                    let p = UIBezierPath(arcCenter: CGPoint(x: 20, y: 19), radius: 16, startAngle: .pi * 0.85, endAngle: .pi * 0.15, clockwise: true)
+                    p.addQuadCurve(to: CGPoint(x: 20, y: 46), controlPoint: CGPoint(x: 27, y: 37))
+                    p.addQuadCurve(to: CGPoint(x: 20 - 16 * cos(.pi * 0.15), y: 19 + 16 * sin(.pi * 0.15)), controlPoint: CGPoint(x: 13, y: 37)); p.close()
+                    UIColor.rota.setFill(); p.fill(); UIColor.white.setStroke(); p.lineWidth = 2.5; p.stroke()
+                    UIColor.white.setFill(); g.fillEllipse(in: CGRect(x: 14, y: 13, width: 12, height: 12))
+                }
+            case .aviso(let m):
+                switch m.aviso {
+                case .radar:
+                    let s = NSAttributedString(string: m.limite > 0 ? "\(m.limite)" : "", attributes: [.font: UIFont.systemFont(ofSize: 11, weight: .heavy), .foregroundColor: UIColor.black])
+                    return figura(CGSize(width: 30, height: 30)) { g in
+                        UIColor(0xD92D20).setFill(); g.fillEllipse(in: CGRect(x: 2, y: 2, width: 26, height: 26))
+                        UIColor.white.setFill(); g.fillEllipse(in: CGRect(x: 5.5, y: 5.5, width: 19, height: 19))
+                        if m.limite > 0 { s.draw(at: CGPoint(x: 15 - s.size().width / 2, y: 15 - s.size().height / 2)) }
+                        else if let i = simbolo("camera.fill", 9, .black) { i.draw(at: CGPoint(x: 15 - i.size.width / 2, y: 15 - i.size.height / 2)) }
+                    }
+                case .policia: return bola(22, UIColor(0x1F4FBF), 2, simbolo("shield.fill", 10, .white))
+                default:
+                    return figura(CGSize(width: 24, height: 24)) { g in // losango de atenção
+                        let p = UIBezierPath(); p.move(to: CGPoint(x: 12, y: 1)); p.addLine(to: CGPoint(x: 23, y: 12)); p.addLine(to: CGPoint(x: 12, y: 23)); p.addLine(to: CGPoint(x: 1, y: 12)); p.close()
+                        UIColor(m.aviso == .buraco ? 0xFF8A1F : 0xFFC400).setFill(); p.fill()
+                        if let i = simbolo(m.aviso == .lombada ? "chevron.up" : m.aviso == .buraco ? "circle.dotted" : "exclamationmark", 8.5, .black) { i.draw(at: CGPoint(x: 12 - i.size.width / 2, y: 12 - i.size.height / 2)) }
+                    }
+                }
+            }
+        }
+    }
+}
