@@ -19,15 +19,22 @@ enum Cena {
         c.cofre.salvar(Lugar(nome: "Casa", onde: Ponto(-5.0712, -42.7785)))
         Task {
             guard let r = try? await c.cerebro.rede.caminhos(Ponto(-5.0892, -42.8016), Ponto(-5.1712, -42.7785)).first else { return }
-            for i in 0..<34 {
-                let quando = Date().addingTimeInterval(-86400 * Double(i) * 1.7 - 3600 * Double(i * 5 % 9))
-                var p = Passeio(id: "\(Int(quando.timeIntervalSince1970 * 1000))", nome: Passeio.nomePelaHora(quando)), t: [Marcado] = [], m = 0.0, s = 0.0, k = 0
-                let ate = r.total * (i % 3 == 0 ? 1 : 0.45)
-                while m < ate { let v = 8 + 7 * abs(sin(Double(k) / 23)) + 2 * sin(Double(k) / 5); m += v * 3; s += 3; k += 1; t.append(Marcado(onde: r.ponto(m), altura: 70 + 14 * sin(m / 1300), quando: quando.addingTimeInterval(s))) }
-                p.trechos = [t]; p.metros = ate; p.andando = s; p.maxima = 16.4
-                c.cofre.gravar(p)
-            }
+            for i in 0..<34 { c.cofre.gravar(inventar(i, r)) }
         }
+    }
+
+    private static func inventar(_ i: Int, _ r: Rota) -> Passeio {
+        let atras: Double = 86400 * 1.7 * Double(i) + 3600 * Double(i * 5 % 9), quando = Date().addingTimeInterval(-atras)
+        var p = Passeio(id: "\(Int(quando.timeIntervalSince1970 * 1000))", nome: Passeio.nomePelaHora(quando))
+        var t: [Marcado] = [], m = 0.0, s = 0.0, k = 0.0
+        let ate: Double = r.total * (i % 3 == 0 ? 1 : 0.45)
+        while m < ate {
+            let v: Double = 8 + 7 * abs(sin(k / 23)) + 2 * sin(k / 5)
+            m += v * 3; s += 3; k += 1
+            t.append(Marcado(onde: r.ponto(m), altura: 70 + 14 * sin(m / 1300), quando: quando.addingTimeInterval(s)))
+        }
+        p.trechos = [t]; p.metros = ate; p.andando = s; p.maxima = 16.4
+        return p
     }
 
     static func abrir(_ c: Central, passo: @escaping (Raiz.Passo) -> Void, passeios: @escaping () -> Void, ajustes: @escaping () -> Void, resumo: @escaping (String) -> Void) {

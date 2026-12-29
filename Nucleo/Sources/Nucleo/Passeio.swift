@@ -13,6 +13,7 @@ public struct Leitor: Equatable {
 
 public struct Marcado: Codable, Equatable {
     public var onde: Ponto, altura: Double?, quando: Date
+    public init(onde: Ponto, altura: Double?, quando: Date) { self.onde = onde; self.altura = altura; self.quando = quando }
 }
 
 /// Uma saída gravada, com tudo que o resumo mostra.
