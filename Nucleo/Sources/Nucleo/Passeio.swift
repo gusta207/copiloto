@@ -20,6 +20,7 @@ public struct Passeio: Codable, Identifiable, Equatable {
     public var id: String, nome: String, moto = true
     public var trechos: [[Marcado]] = []
     public var metros = 0.0, andando = 0.0, maxima = 0.0 // m, s e m/s
+    public init(id: String, nome: String) { self.id = id; self.nome = nome }
     public var inicio: Date { trechos.first?.first?.quando ?? Date(timeIntervalSince1970: (Double(id) ?? 0) / 1000) }
     public var fim: Date { trechos.last?.last?.quando ?? inicio }
     public var media: Double { andando < 1 ? 0 : metros / andando }
