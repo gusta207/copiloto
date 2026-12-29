@@ -15,6 +15,7 @@ enum Cena {
 
     /// Passeios inventados sobre um caminho de verdade.
     static func montar(_ c: Central) {
+        if !nome.isEmpty, c.cerebro.viagem != nil { c.cerebro.encerrar(); c.cerebro.passeioPronto = nil }
         guard ["passeios", "tudo", "ano", "resumo", "analise", "enviar", "inicio"].contains(nome), c.cofre.passeios().isEmpty else { return }
         c.cofre.salvar(Lugar(nome: "Casa", onde: Ponto(-5.0712, -42.7785)))
         Task {

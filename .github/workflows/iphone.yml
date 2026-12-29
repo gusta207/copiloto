@@ -14,10 +14,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Preparar
         run: |
-          xcodebuild -version
+          x=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$x" # o vidro do iOS 26 precisa do mais novo
+          xcodebuild -version | tee versao.txt
           brew install xcodegen
           xcodegen
-          mkdir -p saida
+          mkdir -p saida; mv versao.txt saida/
       - name: Compilar para o iPhone
         run: |
           set -o pipefail
