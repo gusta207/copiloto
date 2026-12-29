@@ -197,7 +197,7 @@ struct Busca: View {
     }
 
     /// Primeiro os da lista do app, que são daqui; depois os da Apple que ainda não apareceram.
-    private var lista: [Lugar] { daqui.prefix(daApple.isEmpty ? 8 : 4) + daApple.filter { a in !daqui.prefix(4).contains { $0.curto == a.curto && Ponto.metros($0.onde, a.onde) < 400 } } }
+    private var lista: [Lugar] { daqui.prefix(daApple.isEmpty ? 8 : 4) + daApple.filter { a in !daqui.prefix(4).contains { $0.nome == a.nome || $0.curto == a.curto && Ponto.metros($0.onde, a.onde) < 400 } } }
 
     private func titulo(_ t: String) -> some View { Text(t).font(.subheadline).foregroundStyle(Color.apagado).padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 4) }
     private func linha(_ l: Lugar, _ icone: String) -> some View {

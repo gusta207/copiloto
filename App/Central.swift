@@ -39,7 +39,7 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
         transmissor.mudou = { [weak self] in self?.cerebro.passo() }
         cerebro.restaurar()
         escolherTema()
-        let t = Timer(timeInterval: 1, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.cerebro.passo() } }
+        let t = Timer(timeInterval: 1, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.segundo() } }
         RunLoop.main.add(t, forMode: .common)
         relogio = t
         Task { let e = await Task.detached { Enderecos(Central.recurso("enderecos", "txt")) }.value; enderecos = e; mudou() }
@@ -79,8 +79,9 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
         pedindo = true
         aplicarGps()
         defer { pedindo = false; aplicarGps() }
-        for _ in 0..<24 {
-            if let l = leitura, Date().timeIntervalSince(l.hora) < 5, l.precisao <= 50 { return l }
+        for i in 0..<24 {
+            // Parado, o iPhone para de mandar posição: se nada novo chega em 3 segundos, a última ainda vale.
+            if let l = leitura, Date().timeIntervalSince(l.hora) < (i < 6 ? 5 : 900), l.precisao <= 60 { return l }
             try? await Task.sleep(for: .milliseconds(500))
         }
         return nil
@@ -96,6 +97,15 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
             try? d.write(to: f)
             return [UInt8](d)
         } catch { modelo = nil; throw error }
+    }
+
+    /// Parado, o iPhone para de mandar posição; por até 4 minutos, a última é repetida para não parecer falta de sinal.
+    private func segundo() {
+        if modo == .normal, var l = leitura, l.velocidade ?? 0 < 1.5, (2.5..<240).contains(Date().timeIntervalSince(l.hora)) {
+            l.hora = Date(); l.velocidade = 0; l.rumo = nil
+            cerebro.leu(l)
+        }
+        cerebro.passo()
     }
 
     func falar(_ t: String, urgente: Bool) { voz.falar(t, urgente: urgente) }

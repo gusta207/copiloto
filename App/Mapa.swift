@@ -48,7 +48,7 @@ struct Mapa: UIViewRepresentable {
 
     func updateUIView(_ m: MKMapView, context c: Context) { c.coordinator.dono = self; c.coordinator.atualizar(m, q) }
 
-    @MainActor final class Dono: NSObject, @preconcurrency MKMapViewDelegate {
+    @MainActor final class Dono: NSObject, MKMapViewDelegate {
         var dono: Mapa?
         private var eu: Marcador?, desenho = "", enquadrado = "", feitos: [Marcador] = [], cursor: Marcador?, avisos: [Marca] = [], visiveis: [Marcador] = [], rumo = 0, curvaFeita: Double?, curva: Linha?
 
@@ -59,6 +59,8 @@ struct Mapa: UIViewRepresentable {
         }
 
         func atualizar(_ m: MKMapView, _ q: Quadro) {
+            let borda = UIEdgeInsets(top: q.topo, left: 12, bottom: q.base + 8, right: 12) // o nome do mapa fica acima do painel
+            if m.layoutMargins != borda { m.insetsLayoutMarginsFromSafeArea = false; m.layoutMargins = borda }
             desenhar(m, q)
             if q.avisos.count != avisos.count || q.avisos.last != avisos.last { avisos = q.avisos; mostrarAvisos(m) }
             guard let p = q.eu else { return }

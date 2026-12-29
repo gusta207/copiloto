@@ -265,7 +265,7 @@ struct TelaEnvio: View {
                 if tipo != .mapa { Risco(trechos: trechos, espessura: 4).frame(width: 110, height: 90) }
                 HStack(alignment: .firstTextBaseline) { VStack(alignment: .leading, spacing: 1) { Text(p.nome).font(.system(size: 20, weight: .bold)); Text(Data_.f("d 'de' MMMM 'de' yyyy", p.inicio)).font(.system(size: 12)) }; Spacer(); Text("COPILOTO").font(.system(size: 12, weight: .heavy)) }
                 HStack { n("Distância", Texto.km(p.metros) + " km"); n("Tempo", Texto.tempo(p.andando)); n("Média", "\(Int((p.media * 3.6).rounded())) km/h") }
-            }.padding(20).foregroundStyle(.white).shadow(color: .black.opacity(tipo == .mapa ? 0 : 0.6), radius: 3)
+            }.padding(20).padding(.bottom, tipo == .mapa ? 14 : 0).foregroundStyle(.white).shadow(color: .black.opacity(tipo == .mapa ? 0 : 0.6), radius: 3)
         }.frame(width: 360, height: 450).clipped()
     }
     private func n(_ a: String, _ b: String) -> some View { VStack(alignment: .leading, spacing: 1) { Text(a).font(.system(size: 12)); Text(b).font(.system(size: 21, weight: .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7) }.frame(maxWidth: .infinity, alignment: .leading) }
