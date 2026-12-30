@@ -79,33 +79,32 @@ struct Numero: View {
     }
 }
 
-/// A seta da manobra, desenhada pelo ângulo real da curva.
+/// A seta da manobra, desenhada pelo ângulo real da curva e ajustada para ocupar o espaço todo.
 struct Seta: Shape {
     var angulo: Int
     func path(in q: CGRect) -> Path {
-        let l = min(q.width, q.height), c = CGPoint(x: q.midX, y: q.midY), g = l * 0.13
-        func ponta(_ p: inout Path, _ f: CGPoint, _ a: CGFloat) { // triângulo da ponta
-            let t = l * 0.21
-            func v(_ giro: CGFloat, _ d: CGFloat) -> CGPoint { CGPoint(x: f.x + sin(a + giro) * d, y: f.y - cos(a + giro) * d) }
-            p.move(to: v(0, t * 1.15)); p.addLine(to: v(.pi * 0.6, t * 1.1)); p.addLine(to: v(-.pi * 0.6, t * 1.1)); p.closeSubpath()
-        }
-        var linha = Path(), cabeca = Path()
+        var linha = Path(), fim = CGPoint(x: 0, y: -0.45), a: CGFloat = 0
+        linha.move(to: CGPoint(x: 0, y: 1))
         if abs(angulo) > 160 { // retorno
-            let s: CGFloat = angulo > 0 ? 1 : -1, r = l * 0.18
-            linha.move(to: CGPoint(x: c.x - s * r, y: c.y + l * 0.40)); linha.addLine(to: CGPoint(x: c.x - s * r, y: c.y - l * 0.08))
-            linha.addArc(center: CGPoint(x: c.x, y: c.y - l * 0.08), radius: r, startAngle: .degrees(s > 0 ? 180 : 0), endAngle: .degrees(s > 0 ? 0 : 180), clockwise: s < 0)
-            let f = CGPoint(x: c.x + s * r, y: c.y + l * 0.12)
-            linha.addLine(to: f)
-            ponta(&cabeca, f, .pi)
-        } else {
-            let a = CGFloat(angulo) * .pi / 180, meio = CGPoint(x: c.x - sin(a) * l * 0.12, y: c.y + l * 0.04), f = CGPoint(x: meio.x + sin(a) * l * 0.27, y: meio.y - cos(a) * l * 0.27)
-            linha.move(to: CGPoint(x: meio.x, y: c.y + l * 0.42))
-            if angulo == 0 { linha.addLine(to: f) } else { linha.addArc(tangent1End: meio, tangent2End: f, radius: l * 0.09); linha.addLine(to: f) }
-            ponta(&cabeca, f, a)
+            let s: CGFloat = angulo > 0 ? 1 : -1
+            linha.addLine(to: .zero)
+            linha.addCurve(to: CGPoint(x: s * 0.8, y: 0), control1: CGPoint(x: 0, y: -0.53), control2: CGPoint(x: s * 0.8, y: -0.53))
+            fim = CGPoint(x: s * 0.8, y: 0.3); a = .pi
+        } else if angulo != 0 {
+            a = CGFloat(max(-135, min(135, angulo))) * .pi / 180 // mais fechada que isso, a ponta encostaria na haste
+            let d = CGPoint(x: sin(a), y: -cos(a)), g = abs(angulo), l: CGFloat = g < 100 ? 0.62 : g < 118 ? 0.74 : 0.98, r = min(0.24 * tan(abs(a) / 2), l * 0.6)
+            linha.addLine(to: CGPoint(x: 0, y: r))
+            linha.addQuadCurve(to: CGPoint(x: d.x * r, y: d.y * r), control: .zero)
+            fim = CGPoint(x: d.x * l, y: d.y * l)
         }
-        var p = linha.strokedPath(StrokeStyle(lineWidth: g, lineCap: .round, lineJoin: .round))
-        p.addPath(cabeca)
-        return p
+        linha.addLine(to: fim)
+        func v(_ giro: CGFloat, _ k: CGFloat) -> CGPoint { CGPoint(x: fim.x + sin(a + giro) * k, y: fim.y - cos(a + giro) * k) }
+        var ponta = Path()
+        ponta.move(to: v(0, 0.42)); ponta.addLine(to: v(2.05, 0.40)); ponta.addLine(to: v(-2.05, 0.40)); ponta.closeSubpath()
+        // Unir de verdade: só sobrepor deixava um buraco onde a ponta cobre a haste.
+        let p = linha.strokedPath(StrokeStyle(lineWidth: 0.27, lineCap: .round, lineJoin: .round)).union(ponta).union(ponta.strokedPath(StrokeStyle(lineWidth: 0.07, lineJoin: .round)))
+        let b = p.boundingRect, e = min(q.width / b.width, q.height / b.height, q.height / 1.75)
+        return p.applying(CGAffineTransform(translationX: q.midX, y: q.midY).scaledBy(x: e, y: e).translatedBy(x: -b.midX, y: -b.midY))
     }
 }
 

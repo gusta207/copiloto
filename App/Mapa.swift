@@ -21,6 +21,8 @@ struct Quadro {
     var curva: Double?
     var tracado: [[Ponto]] = [], cursor: Ponto?
     var avisos: [Marca] = []
+    /// Cada vez que muda, mostra a rota inteira.
+    var inteira = 0
     /// Espaço coberto pelos painéis.
     var topo: CGFloat = 80, base: CGFloat = 80
 }
@@ -43,14 +45,31 @@ struct Mapa: UIViewRepresentable {
         m.setRegion(MKCoordinateRegion(center: (q.eu ?? Ponto(-5.09, -42.80)).coord, latitudinalMeters: 1500, longitudinalMeters: 1500), animated: false)
         let g = UILongPressGestureRecognizer(target: c.coordinator, action: #selector(Dono.segurou(_:)))
         m.addGestureRecognizer(g)
+        // Qualquer toque de mexer solta o mapa na hora, junto com os gestos do próprio mapa.
+        let dois = UITapGestureRecognizer(target: c.coordinator, action: #selector(Dono.mexeu(_:)))
+        dois.numberOfTapsRequired = 2
+        for x in [UIPanGestureRecognizer(target: c.coordinator, action: #selector(Dono.mexeu(_:))), UIPinchGestureRecognizer(target: c.coordinator, action: #selector(Dono.mexeu(_:))), UIRotationGestureRecognizer(target: c.coordinator, action: #selector(Dono.mexeu(_:))), dois] {
+            x.delegate = c.coordinator; x.cancelsTouchesInView = false
+            m.addGestureRecognizer(x)
+        }
         return m
     }
 
     func updateUIView(_ m: MKMapView, context c: Context) { c.coordinator.dono = self; c.coordinator.atualizar(m, q) }
 
-    @MainActor final class Dono: NSObject, MKMapViewDelegate {
+    @MainActor final class Dono: NSObject, MKMapViewDelegate, UIGestureRecognizerDelegate {
         var dono: Mapa?
-        private var eu: Marcador?, desenho = "", enquadrado = "", feitos: [Marcador] = [], cursor: Marcador?, avisos: [Marca] = [], visiveis: [Marcador] = [], rumo = 0, curvaFeita: Double?, curva: Linha?
+        private var eu: Marcador?, desenho = "", enquadrado = "", feitos: [Marcador] = [], cursor: Marcador?, avisos: [Marca] = [], visiveis: [Marcador] = [], rumo = 0, frente = 90.0, seguia = false, tocando = false, inteira = 0, curvaFeita: Double?, curva: Linha?
+
+        @objc func mexeu(_ g: UIGestureRecognizer) {
+            guard let m = g.view as? MKMapView else { return }
+            tocando = g.state == .began || g.state == .changed
+            if g.state == .began || g.state == .ended {
+                if seguia { seguia = false; m.layer.removeAllAnimations(); m.setCamera(m.camera, animated: false) } // para a animação que estava no meio
+                dono?.mexeu()
+            }
+        }
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith o: UIGestureRecognizer) -> Bool { true }
 
         @objc func segurou(_ g: UILongPressGestureRecognizer) {
             guard g.state == .began, let m = g.view as? MKMapView else { return }
@@ -58,20 +77,37 @@ struct Mapa: UIViewRepresentable {
             dono?.segurou?(Ponto(c.latitude, c.longitude))
         }
 
-        func atualizar(_ m: MKMapView, _ q: Quadro) {
+        func atualizar(_ m: MKMapView, _ novo: Quadro) {
+            var q = novo
+            if tocando { q.seguir = .nao }
+            if q.inteira != inteira { inteira = q.inteira; if q.seguir == .nao { seguia = false; m.camera = MKMapCamera(lookingAtCenter: m.centerCoordinate, fromDistance: m.camera.centerCoordinateDistance, pitch: 0, heading: 0); enquadrar(m, q) } }
             let borda = UIEdgeInsets(top: q.topo, left: 12, bottom: q.base + 8, right: 12) // o nome do mapa fica acima do painel
             if m.layoutMargins != borda { m.insetsLayoutMarginsFromSafeArea = false; m.layoutMargins = borda }
             desenhar(m, q)
             if q.avisos.count != avisos.count || q.avisos.last != avisos.last { avisos = q.avisos; mostrarAvisos(m) }
             guard let p = q.eu else { return }
             rumo = q.rumo
-            let novo = eu == nil
-            if novo { let e = Marcador(.eu, p); eu = e; m.addAnnotation(e) }
+            let primeira = eu == nil
+            if primeira { let e = Marcador(.eu, p); eu = e; m.addAnnotation(e) }
             // Um segundo de animação, o intervalo do GPS: a moto desliza em vez de pular.
             let salto = Ponto.metros(p, Ponto(eu!.coordinate.latitude, eu!.coordinate.longitude))
+            if seguia && !primeira && q.seguir == .direcao { acertar(m, q) }
             let anda = { self.eu!.coordinate = p.coord; if q.seguir != .nao { m.camera = self.camera(q, p, m) } }
-            if novo || salto > 400 { anda() } else { UIView.animate(withDuration: 1, delay: 0, options: [.curveLinear, .allowUserInteraction, .beginFromCurrentState], animations: anda) }
+            if primeira || salto > 400 { anda() } else { UIView.animate(withDuration: 1, delay: 0, options: [.curveLinear, .allowUserInteraction, .beginFromCurrentState], animations: anda) }
+            // Ao começar a seguir, acerta na hora; depois vai corrigindo a cada segundo.
+            if q.seguir == .direcao && !seguia { for _ in 0..<3 { acertar(m, q); m.camera = camera(q, p, m) } }
+            seguia = q.seguir == .direcao && m.bounds.height > 100
             girar(m)
+        }
+
+        /// Mede onde a moto apareceu na tela e corrige: ela deve ficar logo acima do painel, em qualquer iPhone.
+        private func acertar(_ m: MKMapView, _ q: Quadro) {
+            guard let e = eu, m.bounds.height > 100 else { return }
+            let c = e.coordinate, a = m.camera.heading * .pi / 180
+            let y = m.convert(c, toPointTo: m).y, y50 = m.convert(CLLocationCoordinate2D(latitude: c.latitude + cos(a) * 50 / 111195, longitude: c.longitude + sin(a) * 50 / 111195 / cos(c.latitude * .pi / 180)), toPointTo: m).y
+            guard y - y50 > 5 else { return }
+            let alvo = m.bounds.height - m.safeAreaInsets.bottom - 6 - q.base - 52
+            frente = max(-150, min(500, frente + Double((alvo - y) * 50 / (y - y50)) * 0.9))
         }
 
         private func camera(_ q: Quadro, _ p: Ponto, _ m: MKMapView) -> MKMapCamera {
@@ -80,7 +116,7 @@ struct Mapa: UIViewRepresentable {
                 let d = 1500.0, porPonto = 2 * d * tan(15 * .pi / 180) / Double(max(1, m.bounds.height))
                 return MKMapCamera(lookingAtCenter: Ponto(p.lat + livre * porPonto / 111195, p.lon).coord, fromDistance: d, pitch: 0, heading: 0)
             }
-            let d = q.kmh > 70 ? 900.0 : q.kmh > 45 ? 650 : 480, a = Double(q.rumo) * .pi / 180, frente = d * 0.2
+            let d = q.kmh > 70 ? 900.0 : q.kmh > 45 ? 650 : 480, a = Double(q.rumo) * .pi / 180
             return MKMapCamera(lookingAtCenter: Ponto(p.lat + cos(a) * frente / 111195, p.lon + sin(a) * frente / 111195 / cos(p.lat * .pi / 180)).coord, fromDistance: d, pitch: 50, heading: Double(q.rumo))
         }
 
@@ -137,9 +173,6 @@ struct Mapa: UIViewRepresentable {
         private func girar(_ m: MKMapView) { if let e = eu { m.view(for: e)?.transform = CGAffineTransform(rotationAngle: (Double(rumo) - m.camera.heading) * .pi / 180) } }
 
         func mapViewDidChangeVisibleRegion(_ m: MKMapView) { girar(m) }
-        func mapView(_ m: MKMapView, regionWillChangeAnimated a: Bool) {
-            if m.subviews.first?.gestureRecognizers?.contains(where: { $0.state == .began || $0.state == .changed }) ?? false { dono?.mexeu() }
-        }
         func mapView(_ m: MKMapView, regionDidChangeAnimated a: Bool) {
             mostrarAvisos(m)
             dono?.centro?(Ponto(m.centerCoordinate.latitude, m.centerCoordinate.longitude))

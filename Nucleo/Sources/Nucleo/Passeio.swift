@@ -8,7 +8,9 @@ public struct Leitor: Equatable {
     public init(onde: Ponto, hora: Date, precisao: Double, velocidade: Double?, erroVelocidade: Double? = nil, rumo: Double? = nil, altura: Double? = nil) {
         self.onde = onde; self.hora = hora; self.precisao = precisao; self.velocidade = velocidade; self.erroVelocidade = erroVelocidade; self.rumo = rumo; self.altura = altura
     }
-    public var kmh: Int { Int(((velocidade ?? 0) * 3.6).rounded()) }
+    /// Parado: a velocidade medida é menor que o erro da medida.
+    public var parado: Bool { velocidade.map { $0 < max(1, min(erroVelocidade ?? 0, 3)) } ?? false }
+    public var kmh: Int { parado ? 0 : Int(((velocidade ?? 0) * 3.6).rounded()) }
 }
 
 public struct Marcado: Codable, Equatable {

@@ -5,6 +5,7 @@ import Nucleo
 struct TelaRota: View {
     @EnvironmentObject private var c: Central
     @Binding var seguindo: Bool
+    let toques: Int, verInteira: () -> Void
     @Binding var topo: CGFloat
     @Binding var base: CGFloat
     @State private var marcar = false
@@ -29,13 +30,18 @@ struct TelaRota: View {
                 }
                 Spacer()
                 VStack(spacing: 10) {
-                    if !seguindo { Redondo(icone: "location.fill", nome: "Seguir a moto") { seguindo = true } }
+                    if !seguindo { Redondo(icone: "location.fill", nome: "Seguir a moto") { seguindo = true } } else if !k.livre { Redondo(icone: "map.fill", nome: "Ver a rota inteira", acao: verInteira) }
                     Redondo(icone: "plus", nome: "Marcar ou pedir") { marcar = true }
                 }
             }
             painel.mede { base = $0 }
         }.padding(.horizontal, 12).padding(.vertical, 6)
-            .task(id: seguindo) { if !seguindo { try? await Task.sleep(for: .seconds(12)); if !Task.isCancelled { seguindo = true } } } // volta sozinho
+            .task(id: toques) { // volta sozinho para a moto, mas só andando e um tempo depois do último toque
+                guard !seguindo else { return }
+                try? await Task.sleep(for: .seconds(15))
+                while !Task.isCancelled && (k.kmh < 5 || k.pausada) { try? await Task.sleep(for: .seconds(2)) }
+                if !Task.isCancelled { seguindo = true }
+            }
             .sheet(isPresented: $marcar) { Marcar().environmentObject(c).presentationDetents([.height(k.livre ? 330 : 430)]).presentationDragIndicator(.visible).preferredColorScheme(c.noite ? .dark : .light) }
             .confirmationDialog(k.livre ? "Encerrar o passeio?" : "Encerrar a rota?", isPresented: $sair, titleVisibility: .visible) { Button("Encerrar", role: .destructive) { k.encerrar() }; Button("Continuar", role: .cancel) {} }
     }
@@ -90,7 +96,7 @@ struct TelaRota: View {
 
     private var painel: some View {
         VStack(spacing: 12) {
-            Text(k.viagem?.simulada ?? false ? "Simulação" : k.livre || k.mapaSituacao.isEmpty ? c.relogioTexto : c.transmissor.conectado ? k.mapaSituacao : c.relogioTexto).font(.footnote).foregroundStyle(Color.apagado).lineLimit(1)
+            Text(k.viagem?.simulada ?? false ? "Simulação" : k.livre || k.mapaSituacao.isEmpty || !c.transmissor.conectado ? c.relogioTexto : k.mapaSituacao.hasPrefix("Mapa completo") ? "Relógio conectado, com o mapa completo" : k.mapaSituacao).font(.footnote).foregroundStyle(Color.apagado).lineLimit(1)
             HStack {
                 if k.livre {
                     Numero(valor: Texto.km(k.gravador?.p.metros ?? 0), nome: "km rodados")

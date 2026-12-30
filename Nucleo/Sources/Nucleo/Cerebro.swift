@@ -323,6 +323,7 @@ public final class Cerebro {
         if v.livre {
             if pausada { return }
             anotar()
+            if tremeu(l, posicao) { return }
             posicao = l.onde
             cuidarDoMapaLivre(l.onde)
             falar(montarLivre(v))
@@ -337,7 +338,7 @@ public final class Cerebro {
         }
         if viagem !== v || pausada || m.chegou { return }
         anotar()
-        let saiu = m.atualizar(l.onde, l.precisao)
+        let tremor = !m.fora && tremeu(l, m.gps), saiu = tremor ? false : m.atualizar(l.onde, l.precisao)
         if saiu { parada.desviou(a.agora) }
         if parada.parou(l.onde, a.agora) { // no posto, por exemplo
             pausada = true; pausaAutomatica = true // o GPS continua ligado para perceber a volta
@@ -363,6 +364,9 @@ public final class Cerebro {
             if let n = nova { eu.trocarRota(atual, n) }
         }
     }
+
+    /// Parada, a posição do GPS treme alguns metros: a moto fica onde estava, sem girar o mapa.
+    private func tremeu(_ l: Leitor, _ antes: Ponto?) -> Bool { l.parado && antes.map { Ponto.metros($0, l.onde) < max(15, l.precisao * 1.5) } ?? false }
 
     // ---- Relógio ----
 
