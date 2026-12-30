@@ -136,7 +136,6 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
         let ia = transmissor.andamento != nil && transmissor.conectado
         if ia || mandando { // a tela acompanha e não apaga no meio
             if ia != mandando { mandando = ia; Registro.anotar(ia ? "mandando mapa ao relógio" : "mapa entregue ou interrompido") }
-            UIApplication.shared.isIdleTimerDisabled = ia || cerebro?.viagem != nil && !cerebro.pausada
             mudou()
         }
     }
@@ -144,7 +143,7 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
     func mapa(_ v: Viagem?, _ b: [UInt8]?) { transmissor.definir(v, b) }
 
     func mudou() {
-        UIApplication.shared.isIdleTimerDisabled = cerebro?.viagem != nil && !cerebro.pausada
+        UIApplication.shared.isIdleTimerDisabled = mandando || cerebro?.viagem != nil && !cerebro.pausada
         objectWillChange.send()
     }
 
