@@ -9,6 +9,12 @@ enum Cena {
     nonisolated static var pasta: String { UserDefaults.standard.string(forKey: "cena") == nil ? "copiloto" : "cena" }
     static var busca: String { nome == "busca" ? "avenida frei" : "" }
     static var simular: Bool { nome == "rota" }
+    static var medir: Bool { ["parada", "andando"].contains(nome) }
+    /// Anota de 0,1 em 0,1 segundo onde a moto apareceu na tela.
+    static func anotar(_ t: String) {
+        let f = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("camera-\(nome).txt")
+        if let h = try? FileHandle(forWritingTo: f) { h.seekToEndOfFile(); h.write(Data((t + "\n").utf8)); try? h.close() } else { try? Data((t + "\n").utf8).write(to: f) }
+    }
     static var area: Bool { nome == "area" }
     static var mapas: Bool { nome == "area" || nome == "mapas" }
     static var analise: Bool { nome == "analise" }
@@ -61,6 +67,9 @@ enum Cena {
             case "alfinete": passo(.alfinete(nil))
             case "previa", "rota": passo(.previa(shopping))
             case "livre": c.cerebro.rodar()
+            case "parada", "andando":
+                c.cerebro.rodar()
+                while true { try? await Task.sleep(for: .milliseconds(230)); c.mudou() } // Bluetooth, GPS e relógio atualizam a tela várias vezes por segundo
             case "passeios", "tudo", "ano": passeios()
             case "ajustes", "area", "mapas": ajustes()
             case "resumo", "analise", "enviar": if let p = c.cofre.passeios().first { resumo(p.id) }
@@ -70,8 +79,9 @@ enum Cena {
     }
     #else
     nonisolated static let pasta = "copiloto"
-    static let busca = "", simular = false, area = false, mapas = false, analise = false, enviar = false, periodo = Conta.Periodo.semana
+    static let busca = "", simular = false, area = false, mapas = false, medir = false, analise = false, enviar = false, periodo = Conta.Periodo.semana
     static func montar(_ c: Central) {}
+    static func anotar(_ t: String) {}
     static func abrir(_ c: Central, passo: (Raiz.Passo) -> Void, passeios: () -> Void, ajustes: () -> Void, resumo: (String) -> Void) {}
     #endif
 }

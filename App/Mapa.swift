@@ -52,6 +52,7 @@ struct Mapa: UIViewRepresentable {
             x.delegate = c.coordinator; x.cancelsTouchesInView = false
             m.addGestureRecognizer(x)
         }
+        if Cena.medir { c.coordinator.medir(m) }
         return m
     }
 
@@ -60,6 +61,16 @@ struct Mapa: UIViewRepresentable {
     @MainActor final class Dono: NSObject, MKMapViewDelegate, UIGestureRecognizerDelegate {
         var dono: Mapa?
         private var eu: Marcador?, desenho = "", enquadrado = "", feitos: [Marcador] = [], cursor: Marcador?, avisos: [Marca] = [], visiveis: [Marcador] = [], rumo = 0, frente = 90.0, seguia = false, tocando = false, curvaFeita: Double?, curva: Linha?
+
+        func medir(_ m: MKMapView) {
+            let t0 = Date()
+            Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self, weak m] _ in MainActor.assumeIsolated {
+                guard let m, let eu = self?.eu, let v = m.view(for: eu), self?.seguia == true else { return }
+                let l = v.layer.presentation() ?? v.layer, y = (v.superview?.layer.convert(l.position, to: m.layer) ?? .zero).y, c = m.camera, a = c.heading * .pi / 180, o = c.centerCoordinate
+                let atras = CLLocationCoordinate2D(latitude: o.latitude - cos(a) * 50 / 111195, longitude: o.longitude - sin(a) * 50 / 111195 / cos(o.latitude * .pi / 180))
+                Cena.anotar(String(format: "%.1f moto %.1f conta %.1f meio %.1f atras50 %.1f d %.0f alt %.0f H %.0f margem %.0f %.0f seguro %.0f", -t0.timeIntervalSinceNow, y, m.convert(eu.coordinate, toPointTo: m).y, m.convert(o, toPointTo: m).y, m.convert(atras, toPointTo: m).y, c.centerCoordinateDistance, c.altitude, m.bounds.height, m.layoutMargins.top, m.layoutMargins.bottom, m.safeAreaInsets.bottom))
+            } }
+        }
 
         @objc func mexeu(_ g: UIGestureRecognizer) {
             guard let m = g.view as? MKMapView else { return }
