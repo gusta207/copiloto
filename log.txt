@@ -1,0 +1,9 @@
+-rw-r--r-- 1 runner runner 448060620 Dec 30 15:49 n.pbf
+-rw-r--r-- 1 runner runner 60536310 Dec 30 15:49 b.pbf
+vias 463195 águas 3510
+trechos 406261 {2: 56206, 1: 317796, 5: 26461, 3: 5798} pontos 1629972 nomes 17749 122188 água 1101 grade 173 119 ruas 4860353 bytes
+total 4960
+drwxr-xr-x 2 runner runner    4096 Dec 30 15:51 .
+drwxr-xr-x 8 runner runner    4096 Dec 30 15:49 ..
+-rw-r--r-- 1 runner runner     269 Dec 30 15:51 log.txt
+-rw-r--r-- 1 runner runner 5064921 Dec 30 15:51 mapa.bin
