@@ -391,7 +391,7 @@ public final class Cerebro {
             if b[1] == 6 { cofre.salvar(Lugar(nome: "Ponto de " + Cerebro.hora(a.data), onde: lugar(4))) } // ponto de trilha: ainda não há trilhas no iPhone
             else { marcar(Marca(tipo: Int(b[1]), onde: lugar(4), limite: Int(b[2]), rumo: Int(b[3]) * 2)) }
         case .voltar: responder("Trilhas só no Android, por enquanto")
-        case .ola, .musica, .registro: break
+        case .ola, .musica, .registro, .passeio: break
         }
         a.mudou()
     }

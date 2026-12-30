@@ -44,7 +44,47 @@ public final class Cofre {
         return (v, p)
     }
 
+    // ---- Mapas para o relógio ----
+
+    public private(set) lazy var regioes: [Regiao.Ficha] = ler("regioes.json", [Regiao.Ficha].self) ?? []
+    /// Apagados aqui e que ainda podem estar no relógio.
+    public private(set) lazy var regioesFora: [Int] = ler("regioes-fora.json", [Int].self) ?? []
+    private func arquivoDaRegiao(_ id: Int) -> URL { pasta.appendingPathComponent("regiao-\(id).bin") }
+    public func regiao(_ id: Int) -> [UInt8]? { (try? Data(contentsOf: arquivoDaRegiao(id))).map { [UInt8]($0) } }
+
+    /// Mesmo nome substitui.
+    public func guardar(_ nome: String, _ r: Regiao, _ avisos: [Marca]) throws {
+        let b = r.bytes(nome, avisos), id = Int.random(in: 1...0x7FFFFFFF)
+        try Data(b).write(to: arquivoDaRegiao(id), options: .atomic)
+        for v in regioes where v.nome == nome { apagarRegiao(v.id) }
+        regioes.append(Regiao.Ficha(id: id, nome: nome, centro: r.centro, raio: Int(r.raio), bytes: b.count)); gravar("regioes.json", regioes)
+    }
+    public func apagarRegiao(_ id: Int) {
+        try? FileManager.default.removeItem(at: arquivoDaRegiao(id))
+        regioes.removeAll { $0.id == id }; gravar("regioes.json", regioes)
+        regioesFora = Array((regioesFora + [id]).suffix(50)); gravar("regioes-fora.json", regioesFora)
+    }
+
     // ---- Passeios ----
+
+    private var chegando: [String: [UInt8]] = [:]
+    /// Saída feita só com o relógio, em pedaços: comando, número (8), posição, total e conteúdo. Devolve a confirmação e se terminou.
+    public func passeioDoRelogio(_ b: [UInt8]) -> (resposta: [UInt8], pronto: Bool)? {
+        guard b.count > 17 else { return nil }
+        var l = Leitura(Array(b[1..<17]))
+        let alto = l.inteiro(), baixo = l.inteiro(), pos = l.inteiro(), total = l.inteiro(), id = "\(alto << 32 | baixo & 0xFFFFFFFF)"
+        func confirma(_ n: Int) -> [UInt8] { var e = Escrita(); e.byte(0x81); e.inteiro(alto); e.inteiro(baixo); e.inteiro(n); return e.b }
+        if passeio(id) != nil { return (confirma(total), false) } // já está aqui; o relógio pode apagar
+        var tem = pos == 0 ? [] : chegando[id] ?? []
+        if tem.count == pos { tem += b[17...] }
+        chegando[id] = tem
+        guard tem.count >= total else { return (confirma(tem.count), false) }
+        chegando[id] = nil
+        let p = Cofre.lerPasseio(id, Data(tem))
+        if !p.trechos.isEmpty { gravar(p) }
+        return (confirma(total), true)
+    }
+
     // Um arquivo por passeio, que só cresce: se o aparelho desligar no meio, perde no máximo os últimos segundos.
     // N nome | S (novo trecho) | P lat lon altura quando | E andando máxima tipo metros
 

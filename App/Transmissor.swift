@@ -29,7 +29,15 @@ final class Transmissor: NSObject, @preconcurrency CBPeripheralManagerDelegate {
 
     func trocarRelogio() { UserDefaults.standard.removeObject(forKey: "relogio"); recusado = false; relogios = [:]; mudou() }
 
-    func enviar(_ p: Pacote) { for r in relogios.values { r.fila.maximo = r.central.maximumUpdateValueLength; r.fila.instruir(p) }; esvaziar() }
+    /// Mapas de área que devem estar no relógio.
+    private var areas: [Fila.Area] = [], tirar: [Int] = []
+    func definirAreas(_ a: [Fila.Area], tirar t: [Int]) { areas = a; tirar = t; for r in relogios.values { r.fila.areas = a; r.fila.tirar = t }; esvaziar() }
+    var guardaAreas: Bool { relogios.values.contains { $0.fila.pronto && $0.fila.guardaAreas } }
+    func noRelogio(_ id: Int) -> Bool { relogios.values.contains { $0.fila.pronto && $0.fila.tem.contains(id) } }
+    var andamento: (id: Int, parte: Double)? { relogios.values.lazy.compactMap { $0.fila.pronto ? $0.fila.andamento : nil }.first }
+    func responder(_ b: [UInt8]) { for r in relogios.values where r.fila.pronto { r.fila.responder(b) }; esvaziar() }
+
+    func enviar(_ p: Pacote) { for r in relogios.values { r.fila.podeArea = [.ocioso, .encerrado, .pausado, .chegou].contains(p.estado); r.fila.maximo = r.central.maximumUpdateValueLength; r.fila.instruir(p) }; esvaziar() }
 
     func definir(_ v: Viagem?, _ b: [UInt8]?) {
         bytes = b; sessao = v?.sessao ?? 0; versao = v?.versao ?? 0
@@ -46,6 +54,7 @@ final class Transmissor: NSObject, @preconcurrency CBPeripheralManagerDelegate {
         if let r = relogios[c.identifier] { return r.fila }
         let f = Fila()
         f.maximo = c.maximumUpdateValueLength
+        f.areas = areas; f.tirar = tirar
         relogios[c.identifier] = (c, f)
         return f
     }

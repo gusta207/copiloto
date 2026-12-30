@@ -2,7 +2,7 @@ import Foundation
 
 /// Junta as ruas em volta da rota para o relógio desenhar, mesmo sem internet.
 public final class Cartografo {
-    public struct Chave: Hashable { public let x: Int, y: Int }
+    public struct Chave: Hashable { public let x: Int, y: Int; public var z = 14 }
     public static let zoom = 14
     private static let maxBlocos = 200, celula = 200.0
     /// Teto do mapa enviado ao relógio, em pontos: numa viagem longa, ficam as vias principais e as ruas mais próximas.
@@ -28,17 +28,19 @@ public final class Cartografo {
         }
     }
 
-    static func bloco(_ p: Ponto) -> Chave {
-        let n = Double(1 << zoom)
-        return Chave(x: Int(((p.lon + 180) / 360 * n).rounded(.down)), y: Int(((1 - log(tan(.pi / 4 + rad(p.lat) / 2)) / .pi) / 2 * n).rounded(.down)))
+    static func bloco(_ p: Ponto, _ z: Int = zoom) -> Chave {
+        let n = Double(1 << z)
+        return Chave(x: Int(((p.lon + 180) / 360 * n).rounded(.down)), y: Int(((1 - log(tan(.pi / 4 + rad(p.lat) / 2)) / .pi) / 2 * n).rounded(.down)), z: z)
     }
 
     public var faltam: [Chave] { querer.filter { blocos[$0] == nil } }
     public var prontos: Int { blocos.count }
 
-    public func guardar(_ c: Chave, _ dados: [UInt8]) {
-        let n = Double(1 << Cartografo.zoom)
-        blocos[c] = Bloco.ler(dados).map { f in
+    public func guardar(_ c: Chave, _ dados: [UInt8]) { blocos[c] = Cartografo.linhas(c, dados, v) }
+
+    static func linhas(_ c: Chave, _ dados: [UInt8], _ v: Viagem) -> [Viagem.Linha] {
+        let n = Double(1 << c.z)
+        return Bloco.ler(dados).map { f in
             var xy = [Float](repeating: 0, count: f.xy.count), i = 0
             while i < xy.count {
                 let p = Ponto(graus(atan(sinh(.pi * (1 - 2 * (Double(c.y) + f.xy[i + 1]) / n)))), (Double(c.x) + f.xy[i]) / n * 360 - 180)

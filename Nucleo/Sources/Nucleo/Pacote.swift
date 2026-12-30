@@ -8,7 +8,7 @@ public struct Pacote: Equatable {
     public static let comando = "7C1E0004-5A3B-4F0E-9D52-3F6B8A9C1D20"
 
     /// Comandos do relógio.
-    public enum Comando: Int { case ola = 1, pausar, continuar, marcar, desfazer, encerrar, ir, salvar, interditada, musica, registro, voltar }
+    public enum Comando: Int { case ola = 1, pausar, continuar, marcar, desfazer, encerrar, ir, salvar, interditada, musica, registro, voltar, passeio }
     public enum Estado: Int { case preparando = 0, navegando, recalculando, chegou, semGps, foraDaRota, encerrado, pausado, ocioso, livre }
     public enum Manobra: Int, Codable { case curva = 0, rotatoria, chegada, trilha, marco }
     public enum Aviso: Int, Codable, CaseIterable { case nenhum = 0, radar, lombada, policia, buraco, ponto }

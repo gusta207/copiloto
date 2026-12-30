@@ -9,6 +9,8 @@ enum Cena {
     nonisolated static var pasta: String { UserDefaults.standard.string(forKey: "cena") == nil ? "copiloto" : "cena" }
     static var busca: String { nome == "busca" ? "avenida frei" : "" }
     static var simular: Bool { nome == "rota" }
+    static var area: Bool { nome == "area" }
+    static var mapas: Bool { nome == "area" || nome == "mapas" }
     static var analise: Bool { nome == "analise" }
     static var enviar: Bool { nome == "enviar" }
     static var periodo: Conta.Periodo { nome == "tudo" ? .tudo : nome == "ano" ? .ano : .mes }
@@ -48,7 +50,7 @@ enum Cena {
             case "previa", "rota": passo(.previa(shopping))
             case "livre": c.cerebro.rodar()
             case "passeios", "tudo", "ano": passeios()
-            case "ajustes": ajustes()
+            case "ajustes", "area", "mapas": ajustes()
             case "resumo", "analise", "enviar": if let p = c.cofre.passeios().first { resumo(p.id) }
             default: break
             }
@@ -56,7 +58,7 @@ enum Cena {
     }
     #else
     nonisolated static let pasta = "copiloto"
-    static let busca = "", simular = false, analise = false, enviar = false, periodo = Conta.Periodo.semana
+    static let busca = "", simular = false, area = false, mapas = false, analise = false, enviar = false, periodo = Conta.Periodo.semana
     static func montar(_ c: Central) {}
     static func abrir(_ c: Central, passo: (Raiz.Passo) -> Void, passeios: () -> Void, ajustes: () -> Void, resumo: (String) -> Void) {}
     #endif

@@ -23,5 +23,5 @@ foto previa-n previa 2 15
 # passeio de verdade: o simulador anda pela cidade e o GPS do app acompanha
 printf -- '-5.0892,-42.8016\n-5.0861,-42.8024\n-5.0835,-42.8010\n-5.0800,-42.7985\n' | xcrun simctl location $id start --speed=13 --interval=1 - || echo 'GPS andando falhou'
 foto livre livre 2 32; xcrun simctl location $id set -5.0892,-42.8016
-foto inicio-n inicio 2 12; foto inicio-d inicio 1 12; foto resumo resumo 2 14; foto enviar enviar 2 16; foto ajustes ajustes 2 10
+foto inicio-n inicio 2 12; foto inicio-d inicio 1 12; foto resumo resumo 2 14; foto enviar enviar 2 16; foto ajustes ajustes 2 10; foto area area 1 18
 cp ~/Library/Logs/DiagnosticReports/Copiloto*.ips saida/ 2>/dev/null || true

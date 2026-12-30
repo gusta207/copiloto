@@ -8,13 +8,15 @@ struct TelaAjustes: View {
     @AppStorage("voz") private var voz = 0
     @AppStorage("gravarPasseios") private var gravar = true
     @State private var trocar = false
+    @State private var caminho = NavigationPath(Cena.mapas ? ["mapas"] : [])
     @State private var registro: URL?
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $caminho) {
             Form {
                 Section("Relógio") {
                     LabeledContent { } label: { Label { VStack(alignment: .leading) { Text("Galaxy Watch"); Text(c.relogioTexto).font(.subheadline).foregroundStyle(Color.apagado) } } icon: { Image(systemName: "applewatch") } }
+                    NavigationLink("Mapas no relógio") { TelaMapas().environmentObject(c) }
                     Button("Trocar relógio") { trocar = true }
                     Text("Para conectar, deixe o Copiloto aberto na tela do iPhone. Depois de conectado, pode bloquear durante a viagem.").font(.footnote).foregroundStyle(Color.apagado)
                 }
@@ -38,6 +40,7 @@ struct TelaAjustes: View {
                 }
             }
             .navigationTitle("Ajustes")
+            .navigationDestination(for: String.self) { _ in TelaMapas().environmentObject(c) }
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Pronto") { fechar() } } }
             .onChange(of: aparencia) { c.escolherTema() }
             .confirmationDialog("O próximo relógio que conectar passa a ser o seu.", isPresented: $trocar, titleVisibility: .visible) { Button("Trocar relógio") { c.transmissor.trocarRelogio() } }

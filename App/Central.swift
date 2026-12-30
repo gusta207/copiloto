@@ -35,7 +35,14 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
         gerente.activityType = .automotiveNavigation
         gerente.pausesLocationUpdatesAutomatically = false
         UIDevice.current.isBatteryMonitoringEnabled = true
-        transmissor.aoComando = { [weak self] in self?.cerebro.comando($0) }
+        transmissor.aoComando = { [weak self] b in
+            guard let eu = self else { return }
+            guard b.first == UInt8(Pacote.Comando.passeio.rawValue) else { eu.cerebro.comando(b); return }
+            guard let (r, pronto) = eu.cofre.passeioDoRelogio(b) else { return }
+            eu.transmissor.responder(r)
+            if pronto { Registro.anotar("passeio do relógio recebido"); eu.cerebro.responder("Passeio do relógio recebido") }
+        }
+        atualizarAreas()
         transmissor.mudou = { [weak self] in self?.cerebro.passo() }
         cerebro.restaurar()
         escolherTema()
@@ -99,12 +106,12 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
     }
 
     func bloco(_ c: Cartografo.Chave) async throws -> [UInt8] {
-        let f = cache.appendingPathComponent("14_\(c.x)_\(c.y).pbf")
+        let f = cache.appendingPathComponent("\(c.z)_\(c.x)_\(c.y).pbf")
         if let d = try? Data(contentsOf: f) { return [UInt8](d) }
         if modelo == nil { let r = cerebro.rede; modelo = Task { try await r.modeloDosBlocos() } }
         do {
             let m = try await modelo!.value
-            let d = try await Central.baixar(internet, m.replacingOccurrences(of: "{z}", with: "14").replacingOccurrences(of: "{x}", with: "\(c.x)").replacingOccurrences(of: "{y}", with: "\(c.y)"))
+            let d = try await Central.baixar(internet, m.replacingOccurrences(of: "{z}", with: "\(c.z)").replacingOccurrences(of: "{x}", with: "\(c.x)").replacingOccurrences(of: "{y}", with: "\(c.y)"))
             try? d.write(to: f)
             return [UInt8](d)
         } catch { modelo = nil; throw error }
@@ -132,6 +139,36 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
     func mudou() {
         UIApplication.shared.isIdleTimerDisabled = cerebro?.viagem != nil && !cerebro.pausada
         objectWillChange.send()
+    }
+
+    // ---- Mapas para o relógio ----
+
+    private func atualizarAreas() { transmissor.definirAreas(cofre.regioes.compactMap { f in cofre.regiao(f.id).map { Fila.Area(id: f.id, b: $0) } }, tirar: cofre.regioesFora) }
+    func apagarArea(_ id: Int) { cofre.apagarRegiao(id); atualizarAreas(); mudou() }
+
+    /// Baixa as ruas da área, guarda e deixa na fila do relógio.
+    func baixarArea(_ nome: String, _ centro: Ponto, _ raio: Double, _ andou: @escaping (Double) -> Void) async throws {
+        let r = Regiao(centro, raio: raio)
+        var falta = r.querer[...], feitos = 0
+        while !falta.isEmpty {
+            let lote = Array(falta.prefix(8))
+            falta = falta.dropFirst(8)
+            let tarefas = lote.map { k in (k, Task { try await self.bloco(k) }) }
+            for (k, t) in tarefas {
+                var d = try? await t.value
+                if d == nil { try await Task.sleep(for: .seconds(2)); d = try await bloco(k) } // uma segunda chance
+                let b = d!
+                await Task.detached(priority: .utility) { r.guardar(k, b) }.value
+                feitos += 1
+            }
+            try Task.checkCancellation()
+            andou(Double(feitos) / Double(r.querer.count))
+        }
+        var avisos = cerebro.avisos
+        if !cerebro.fixos.contains(where: { Ponto.metros($0.onde, centro) < 30000 }) { avisos += (try? await Regiao.avisos(cerebro.rede, centro, raio)) ?? [] }
+        try cofre.guardar(nome, r, avisos)
+        atualizarAreas()
+        mudou()
     }
 
     // ---- GPS ----
