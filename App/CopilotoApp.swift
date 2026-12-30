@@ -28,7 +28,6 @@ struct Raiz: View {
     @State private var centro = Ponto(-5.09, -42.80)
     @State private var seguindo = true
     @State private var toques = 0
-    @State private var inteira = 0
     @State private var topo: CGFloat = 80
     @State private var base: CGFloat = 260
     struct Resumido: Identifiable { let id: String }
@@ -37,7 +36,7 @@ struct Raiz: View {
         ZStack {
             mapa.ignoresSafeArea()
             Group {
-                if c.cerebro.viagem != nil { TelaRota(seguindo: $seguindo, toques: toques, verInteira: { seguindo = false; toques += 1; inteira += 1 }, topo: $topo, base: $base) }
+                if c.cerebro.viagem != nil { TelaRota(seguindo: $seguindo, toques: toques, topo: $topo, base: $base) }
                 else {
                     switch passo {
                     case .inicio: Inicio(seguindo: $seguindo, base: $base, abrir: { passo = $0 }, passeios: { passeios = true }, ajustes: { ajustes = true })
@@ -57,7 +56,6 @@ struct Raiz: View {
         .fullScreenCover(item: $resumo) { r in NavigationStack { TelaResumo(id: r.id, fechar: { resumo = nil }) }.environmentObject(c).preferredColorScheme(c.noite ? .dark : .light) }
         .onChange(of: c.cerebro.passeioPronto) { _, id in if let id, c.cerebro.viagem == nil { c.cerebro.passeioPronto = nil; resumo = Resumido(id: id) } }
         .onChange(of: c.cerebro.viagem == nil) { _, acabou in seguindo = true; if !acabou { caminhos = []; passo = .inicio } }
-        .task { if Cena.inteira { try? await Task.sleep(for: .seconds(18)); seguindo = false; toques += 1; inteira += 1 } }
         .onAppear { Cena.abrir(c, passo: { passo = $0 }, passeios: { passeios = true }, ajustes: { ajustes = true }, resumo: { resumo = Resumido(id: $0) }) }
     }
 
@@ -71,7 +69,7 @@ struct Raiz: View {
     private var mapa: some View {
         var q = Quadro()
         let k = c.cerebro!
-        q.topo = topo; q.base = base; q.inteira = inteira; q.avisos = k.avisos
+        q.topo = topo; q.base = base; q.avisos = k.avisos
         if let v = k.viagem {
             q.eu = v.livre ? k.posicao ?? c.leitura?.onde : k.posicao
             q.rumo = v.livre || k.motor?.fora ?? false ? k.rumo : k.ultimo?.rumo ?? 0

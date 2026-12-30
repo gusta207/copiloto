@@ -4,7 +4,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
   app:
     runs-on: ${{ matrix.maquina }}

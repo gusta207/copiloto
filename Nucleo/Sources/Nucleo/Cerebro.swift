@@ -33,6 +33,8 @@ public final class Cerebro {
     private unowned let a: Aparelho
     private var locutor = Locutor(), parada = Parada(), interditadas: [Interdicao] = [], depois: Ponto?
     private var fimRecado = -1.0, ultimaPosicao = 0.0, ultimoRecalculo = -100.0, ultimoSalvo = 0.0, fim: Double?
+    /// Leituras seguidas andando no sentido contrário da rota.
+    private var contrario = 0
     private var simulados = 0.0, seguindo = 0, sessao: Int
     private var centroLivre: Ponto?, baixandoLivre = false, mapaIncompleto = false, tentativaMapa = 0.0, blocosLivres = -1
     private var escrito = (trecho: 0, ponto: 0), ultimaEscrita = 0.0
@@ -130,6 +132,7 @@ public final class Cerebro {
         v.ruas = demonstracao ? Cartografo.demonstracao() : []
         if !demonstracao { Avisos.colocar(avisos, r) }
         motor = Motor(r)
+        contrario = 0
         parada.recomecar()
         viagem = v
         publicar(v, v.paraBytes())
@@ -338,7 +341,10 @@ public final class Cerebro {
         }
         if viagem !== v || pausada || m.chegou { return }
         anotar()
-        let tremor = !m.fora && tremeu(l, m.gps), saiu = tremor ? false : m.atualizar(l.onde, l.precisao)
+        let tremor = !m.fora && tremeu(l, m.gps), longe = tremor ? false : m.atualizar(l.onde, l.precisao)
+        // Voltar pela mesma rua não afasta da rota, mas também é sair dela.
+        contrario = l.velocidade ?? 0 >= 4 && l.rumo.map { Avisos.giro(arredonda($0), m.rumo) > 130 } ?? false ? contrario + 1 : 0
+        let volta = contrario >= 6, saiu = longe || volta
         if saiu { parada.desviou(a.agora) }
         if parada.parou(l.onde, a.agora) { // no posto, por exemplo
             pausada = true; pausaAutomatica = true // o GPS continua ligado para perceber a volta
@@ -359,9 +365,9 @@ public final class Cerebro {
             guard let eu = self else { return }
             let nova = try? await eu.rede.rota(l.onde, v.destino, rumo: r, evitar: evitar)
             eu.recalculando = false
-            guard let atual = eu.viagem, atual.sessao == v.sessao, eu.motor?.fora ?? false else { return } // encerrou ou voltou sozinho à rota
+            guard let atual = eu.viagem, atual.sessao == v.sessao, eu.motor === m, m.fora || volta && eu.contrario > 0 else { return } // encerrou ou voltou sozinho à rota
             eu.semInternet = nova == nil
-            if let n = nova { eu.trocarRota(atual, n) }
+            if let n = nova { eu.trocarRota(atual, n) } else if volta { eu.responder("Sentido contrário. Faça o retorno") }
         }
     }
 

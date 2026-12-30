@@ -5,7 +5,7 @@ import Nucleo
 struct TelaRota: View {
     @EnvironmentObject private var c: Central
     @Binding var seguindo: Bool
-    let toques: Int, verInteira: () -> Void
+    let toques: Int
     @Binding var topo: CGFloat
     @Binding var base: CGFloat
     @State private var marcar = false
@@ -30,7 +30,7 @@ struct TelaRota: View {
                 }
                 Spacer()
                 VStack(spacing: 10) {
-                    if !seguindo { Redondo(icone: "location.fill", nome: "Seguir a moto") { seguindo = true } } else if !k.livre { Redondo(icone: "map.fill", nome: "Ver a rota inteira", acao: verInteira) }
+                    if !seguindo { Redondo(icone: "location.fill", nome: "Seguir a moto") { seguindo = true } }
                     Redondo(icone: "plus", nome: "Marcar ou pedir") { marcar = true }
                 }
             }

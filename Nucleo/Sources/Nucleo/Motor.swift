@@ -27,6 +27,9 @@ public final class Motor {
         return false
     }
 
+    /// Para que lado a rota segue aqui.
+    public var rumo: Int { Ponto.rumo(rota.ponto(max(0, progresso - 3)), rota.ponto(progresso + 12)) }
+
     /// Está em cima da rota, à frente de onde parou? Usado durante a pausa, sem mexer no progresso.
     public func seguiuEmFrente(_ p: Ponto) -> Bool {
         let r = procurar(p, progresso + 80, progresso + 1500)
@@ -77,7 +80,7 @@ public final class Motor {
         let min = rota.total == 0 ? 0 : rota.segundos * resta / rota.total / 60
         p.chegada = (minuto + Int(min.rounded(.up))) % 1440
         posicao = rota.ponto(progresso)
-        p.rumo = Ponto.rumo(rota.ponto(max(0, progresso - 3)), rota.ponto(progresso + 12))
+        p.rumo = rumo
         for (k, a) in rota.avisos.enumerated() {
             let falta = a.posicao - progresso
             let alcance = a.tipo == .radar ? (kmh > 70 ? 800 : 500) : a.tipo == .policia ? 600 : kmh > 60 ? 300 : 150

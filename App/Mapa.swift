@@ -21,8 +21,6 @@ struct Quadro {
     var curva: Double?
     var tracado: [[Ponto]] = [], cursor: Ponto?
     var avisos: [Marca] = []
-    /// Cada vez que muda, mostra a rota inteira.
-    var inteira = 0
     /// Espaço coberto pelos painéis.
     var topo: CGFloat = 80, base: CGFloat = 80
 }
@@ -59,7 +57,7 @@ struct Mapa: UIViewRepresentable {
 
     @MainActor final class Dono: NSObject, MKMapViewDelegate, UIGestureRecognizerDelegate {
         var dono: Mapa?
-        private var eu: Marcador?, desenho = "", enquadrado = "", feitos: [Marcador] = [], cursor: Marcador?, avisos: [Marca] = [], visiveis: [Marcador] = [], rumo = 0, frente = 90.0, seguia = false, tocando = false, inteira = 0, curvaFeita: Double?, curva: Linha?
+        private var eu: Marcador?, desenho = "", enquadrado = "", feitos: [Marcador] = [], cursor: Marcador?, avisos: [Marca] = [], visiveis: [Marcador] = [], rumo = 0, frente = 90.0, seguia = false, tocando = false, curvaFeita: Double?, curva: Linha?
 
         @objc func mexeu(_ g: UIGestureRecognizer) {
             guard let m = g.view as? MKMapView else { return }
@@ -80,7 +78,6 @@ struct Mapa: UIViewRepresentable {
         func atualizar(_ m: MKMapView, _ novo: Quadro) {
             var q = novo
             if tocando { q.seguir = .nao }
-            if q.inteira != inteira { inteira = q.inteira; if q.seguir == .nao { seguia = false; m.camera = MKMapCamera(lookingAtCenter: m.centerCoordinate, fromDistance: m.camera.centerCoordinateDistance, pitch: 0, heading: 0); enquadrar(m, q) } }
             let borda = UIEdgeInsets(top: q.topo, left: 12, bottom: q.base + 8, right: 12) // o nome do mapa fica acima do painel
             if m.layoutMargins != borda { m.insetsLayoutMarginsFromSafeArea = false; m.layoutMargins = borda }
             desenhar(m, q)

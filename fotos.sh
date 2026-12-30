@@ -18,7 +18,7 @@ foto() { # nome, cena, aparência (1 dia, 2 noite), espera
   sleep $4; xcrun simctl io $id screenshot saida/$1.png > /dev/null 2>&1; echo $1
 }
 foto aquecer inicio 2 20
-foto rota-n rota 2 24; sleep 22; xcrun simctl io $id screenshot saida/rota-n2.png; foto rota-d rota 1 30; foto inteira inteira 1 26
+foto rota-n rota 2 24; sleep 22; xcrun simctl io $id screenshot saida/rota-n2.png; foto rota-d rota 1 30
 foto previa-n previa 2 15
 # passeio de verdade: o simulador anda pela cidade e o GPS do app acompanha
 printf -- '-5.0892,-42.8016\n-5.0861,-42.8024\n-5.0835,-42.8010\n-5.0800,-42.7985\n' | xcrun simctl location $id start --speed=13 --interval=1 - || echo 'GPS andando falhou'
