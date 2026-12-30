@@ -118,14 +118,15 @@ struct Mapa: UIViewRepresentable {
         private func camera(_ q: Quadro, _ p: Ponto, _ m: MKMapView) -> MKMapCamera {
             let h = Double(max(100, m.bounds.height)), foco = h / 2 / tan(15 * .pi / 180) // a lente do mapa abre 30 graus
             if q.seguir == .norte {
-                let d = 1500.0, livre = Double(q.topo - q.base) / 2 // o meio da parte que os painéis não cobrem
-                return MKMapCamera(lookingAtCenter: Ponto(p.lat + livre * d / foco / 111195, p.lon).coord, fromDistance: d, pitch: 0, heading: 0)
+                return MKMapCamera(lookingAtCenter: p.coord, fromDistance: 1500, pitch: 0, heading: 0) // as margens já põem o centro no meio da parte livre
             }
             // Quanto olhar à frente para a moto cair logo acima do painel, em qualquer iPhone. É conta de perspectiva, sem medir a tela:
             // medir com o mapa andando dá a posição atrasada, e a correção faz o mapa balançar.
             let d = longe ? 900.0 : medio ? 650 : 480, a = Double(q.rumo) * .pi / 180, inclina = 50 * Double.pi / 180
-            let meio = (Double(m.layoutMargins.top) + h - Double(m.layoutMargins.bottom)) / 2, abaixo = h - Double(m.safeAreaInsets.bottom) - 6 - Double(q.base) - 52 - meio
-            let frente = abaixo * d / (foco * cos(inclina) + abaixo * sin(inclina))
+            // Metros no chão entre o eixo da lente, que fica no meio da tela, e um ponto y pontos abaixo dele.
+            func chao(_ y: Double) -> Double { y * d / (foco * cos(inclina) + y * sin(inclina)) }
+            let centro = (Double(m.layoutMargins.top) - Double(m.layoutMargins.bottom)) / 2, moto = h / 2 - Double(m.safeAreaInsets.bottom) - 6 - Double(q.base) - 52
+            let frente = chao(moto) - chao(centro)
             return MKMapCamera(lookingAtCenter: Ponto(p.lat + cos(a) * frente / 111195, p.lon + sin(a) * frente / 111195 / cos(p.lat * .pi / 180)).coord, fromDistance: d, pitch: 50, heading: Double(q.rumo))
         }
 

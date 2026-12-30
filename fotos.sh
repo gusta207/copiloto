@@ -21,6 +21,14 @@ foto aquecer inicio 2 20
 trilho() { xcrun simctl location $id start --speed=${1:-13} --interval=1 -5.0892,-42.8016 -5.0861,-42.8024 -5.0835,-42.8010 -5.0800,-42.7985 || echo 'GPS andando falhou'; }
 foto parada parada 2 30
 trilho 13; foto andando andando 2 40; xcrun simctl location $id clear || true; xcrun simctl location $id set -5.0892,-42.8016
+# de novo num iPhone de outro tamanho (o 13 Pro tem 844 pontos de altura, como os "e")
+(
+  id=$(xcrun simctl list devices available | grep -E 'iPhone 1[67]e ' | tail -1 | grep -oE '[0-9A-F-]{36}'); [ -n "$id" ] || exit 0
+  xcrun simctl boot $id; xcrun simctl bootstatus $id -b > /dev/null; xcrun simctl install $id ds/Build/Products/Debug-iphonesimulator/Copiloto.app
+  xcrun simctl privacy $id grant location $app; xcrun simctl location $id set -5.0892,-42.8016
+  foto parada-844 parada 2 35; trilho 13; foto andando-844 andando 1 40
+  for x in parada andando; do cp "$(xcrun simctl get_app_container $id $app data)/Documents/camera-$x.txt" saida/camera-$x-844.txt; done; xcrun simctl shutdown $id
+) || echo 'outro tamanho falhou'
 cp "$(xcrun simctl get_app_container $id $app data)"/Documents/camera-*.txt saida/ || true
 foto rota-n rota 2 24; sleep 22; xcrun simctl io $id screenshot saida/rota-n2.png; foto rota-d rota 1 30
 foto previa-n previa 2 15
