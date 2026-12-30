@@ -19,6 +19,8 @@ struct Quadro {
     var caminhos: [Rota] = [], escolhido = 0, destino: Ponto?
     /// Próxima curva, em branco sobre a rota: posição em metros.
     var curva: Double?
+    /// Quanto da rota já foi andado: essa parte some.
+    var feito = 0.0
     var tracado: [[Ponto]] = [], cursor: Ponto?
     var avisos: [Marca] = []
     /// Espaço coberto pelos painéis.
@@ -123,8 +125,9 @@ struct Mapa: UIViewRepresentable {
                 desenho = id
                 m.removeOverlays(m.overlays); m.removeAnnotations(feitos)
                 feitos = []; curva = nil; curvaFeita = nil
-                func risca(_ p: [Ponto], _ cor: UIColor, _ l: CGFloat) { let c = p.map(\.coord), x = Linha(coordinates: c, count: c.count); x.cor = cor; x.largura = l; m.addOverlay(x, level: .aboveRoads) }
+                func risca(_ p: [Ponto], _ cor: UIColor, _ l: CGFloat) { let c = p.map(\.coord), x = Linha(coordinates: c, count: c.count); x.cor = cor; x.largura = l; viva.append(x); m.addOverlay(x, level: .aboveRoads) }
                 let ordem = q.caminhos.indices.filter { $0 != q.escolhido } + q.caminhos.indices.filter { $0 == q.escolhido }
+                viva = []
                 for i in ordem { let s = i == q.escolhido; if s { risca(q.caminhos[i].pontos, UIColor(0x0B4FA8), 11) }; risca(q.caminhos[i].pontos, s ? .rota : .systemGray, s ? 7.5 : 6) }
                 for t in q.tracado { risca(t, UIColor(0x0B4FA8), 9); risca(t, .rota, 6) }
                 if let d = q.destino { feitos.append(Marcador(.destino, d)) }
@@ -132,6 +135,7 @@ struct Mapa: UIViewRepresentable {
                 m.addAnnotations(feitos)
                 if q.seguir == .nao && id != enquadrado { enquadrado = id; enquadrar(m, q) }
             }
+            apagarFeito(m, q)
             if q.curva != curvaFeita {
                 curvaFeita = q.curva
                 if let c = curva { m.removeOverlay(c); curva = nil }
@@ -142,6 +146,22 @@ struct Mapa: UIViewRepresentable {
             }
             if let c = q.cursor { if let k = cursor { k.coordinate = c.coord } else { let k = Marcador(.cursor, c); cursor = k; m.addAnnotation(k) } }
             else if let k = cursor { m.removeAnnotation(k); cursor = nil }
+        }
+
+        private var viva: [Linha] = [], fracao: CGFloat = 0
+
+        /// O caminho feito some atrás da moto.
+        private func apagarFeito(_ m: MKMapView, _ q: Quadro) {
+            guard let r = q.caminhos.first, q.caminhos.count == 1, let l = viva.last, l.pointCount == r.pontos.count else { fracao = 0; return }
+            let k = r.acumulado.firstIndex { $0 > q.feito } ?? r.pontos.count - 1
+            var f: CGFloat = 0
+            if q.feito > 0, k > 0 {
+                let a = l.location(atPointIndex: k - 1), b = l.location(atPointIndex: k), d = r.acumulado[k] - r.acumulado[k - 1]
+                f = a + (b - a) * CGFloat(d > 0 ? min(1, (q.feito - r.acumulado[k - 1]) / d) : 1)
+            }
+            guard f != fracao else { return }
+            fracao = f
+            for x in viva { if let d = m.renderer(for: x) as? MKPolylineRenderer { d.strokeStart = f; d.setNeedsDisplay() } }
         }
 
         private func enquadrar(_ m: MKMapView, _ q: Quadro) {
@@ -179,6 +199,7 @@ struct Mapa: UIViewRepresentable {
             guard let l = o as? Linha else { return MKOverlayRenderer(overlay: o) }
             let r = MKPolylineRenderer(polyline: l)
             r.strokeColor = l.cor; r.lineWidth = l.largura; r.lineCap = .round; r.lineJoin = .round
+            if viva.contains(where: { $0 === l }) { r.strokeStart = fracao }
             return r
         }
 

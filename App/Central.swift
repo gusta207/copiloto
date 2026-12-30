@@ -54,7 +54,9 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
 
     private static func baixar(_ s: URLSession, _ u: String) async throws -> Data {
         guard let e = URL(string: u) else { throw Rede.SemRota() }
-        let (d, r) = try await s.data(from: e)
+        var q = URLRequest(url: e)
+        if u.contains("/route/v1/") { q.timeoutInterval = 8 } // se um servidor de rota demora, o outro é tentado
+        let (d, r) = try await s.data(for: q)
         guard (r as? HTTPURLResponse)?.statusCode == 200 else { throw Rede.SemRota() }
         return d
     }
@@ -66,7 +68,16 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
     var podeGps: Bool { [.authorizedWhenInUse, .authorizedAlways].contains(gerente.authorizationStatus) }
     var gravaPasseios: Bool { UserDefaults.standard.bool(forKey: "gravarPasseios") }
 
-    func gps(_ m: ModoGps) { modo = m; aplicarGps() }
+    /// Mantém o app acordado durante a viagem, mesmo com a tela bloqueada.
+    private var acordado: CLBackgroundActivitySession?
+    func gps(_ m: ModoGps) {
+        modo = m
+        if m == .desligado { acordado?.invalidate(); acordado = nil } else if acordado == nil { acordado = CLBackgroundActivitySession() }
+        Registro.anotar("gps \(m)")
+        aplicarGps()
+    }
+
+    func anotar(_ t: String) { Registro.anotar(t) }
 
     private func aplicarGps() {
         guard modo != .desligado || pedindo || ativo else { gerente.stopUpdatingLocation(); return }
@@ -126,7 +137,7 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
     // ---- GPS ----
 
     func locationManagerDidChangeAuthorization(_ m: CLLocationManager) { aplicarGps(); mudou() }
-    func locationManager(_ m: CLLocationManager, didFailWithError error: Error) {}
+    func locationManager(_ m: CLLocationManager, didFailWithError error: Error) { Registro.anotar("gps erro \((error as NSError).code)") }
     func locationManager(_ m: CLLocationManager, didUpdateLocations ls: [CLLocation]) {
         for l in ls where l.horizontalAccuracy > 0 {
             let r = Leitor(onde: Ponto(l.coordinate.latitude, l.coordinate.longitude), hora: l.timestamp, precisao: l.horizontalAccuracy,
@@ -141,7 +152,7 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
 
     // ---- App ----
 
-    func apareceu(_ sim: Bool) { ativo = sim; aplicarGps(); escolherTema(); if sim { cerebro.passo() } }
+    func apareceu(_ sim: Bool) { ativo = sim; Registro.anotar(sim ? "app na tela" : "app em segundo plano"); aplicarGps(); escolherTema(); if sim { cerebro.passo() } }
 
     /// Dia ou noite: pelo sol no lugar onde você está, ou pelo que foi escolhido em Ajustes.
     func escolherTema() {

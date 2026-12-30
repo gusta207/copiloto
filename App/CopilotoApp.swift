@@ -76,7 +76,7 @@ struct Raiz: View {
             q.kmh = k.kmh
             q.seguir = seguindo ? .direcao : .nao
             if let r = v.rota, !v.livre {
-                q.caminhos = [r]; q.destino = r.pontos.last
+                q.caminhos = [r]; q.feito = k.motor?.progresso ?? 0; q.destino = r.pontos.last
                 if let u = k.ultimo, u.estado == .navegando, u.tipo != .chegada, r.manobras.indices.contains(u.manobra) { q.curva = r.manobras[u.manobra].posicao }
             }
         } else {

@@ -8,6 +8,7 @@ struct TelaAjustes: View {
     @AppStorage("voz") private var voz = 0
     @AppStorage("gravarPasseios") private var gravar = true
     @State private var trocar = false
+    @State private var registro: URL?
 
     var body: some View {
         NavigationStack {
@@ -28,6 +29,10 @@ struct TelaAjustes: View {
                     NavigationLink("Lugares salvos") { Lugares().environmentObject(c) }
                     Button("Demonstração no relógio") { fechar(); c.cerebro.encerrar(); c.cerebro.iniciar(Rota.demonstracao(), destino: nil, simular: true) }.disabled(c.cerebro.viagem != nil)
                 }
+                Section {
+                    Button("Preparar registro para enviar") { registro = Registro.paraEnviar() }
+                    if let u = registro { ShareLink("Enviar registro", item: u) }
+                } header: { Text("Se algo der errado") } footer: { Text("O registro mostra o que o GPS, a rota e o relógio fizeram, com os lugares por onde você passou. Só sai do iPhone se você enviar.") }
                 Section { } footer: {
                     Text("Copiloto \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "") para iPhone. Rotas: OSRM. Ruas no relógio: OpenFreeMap © OpenMapTiles, dados © colaboradores do OpenStreetMap. Mapa e busca: Apple. A rota e a busca enviam o destino e a sua posição a esses serviços; passeios, marcas e lugares ficam só no iPhone.")
                 }

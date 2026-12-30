@@ -8,7 +8,10 @@ final class Transmissor: NSObject, @preconcurrency CBPeripheralManagerDelegate {
     private let dados = CBMutableCharacteristic(type: CBUUID(string: Pacote.dados), properties: .notify, value: nil, permissions: [])
     private let mapa = CBMutableCharacteristic(type: CBUUID(string: Pacote.mapa), properties: .notify, value: nil, permissions: [])
     private let comando = CBMutableCharacteristic(type: CBUUID(string: Pacote.comando), properties: .write, value: nil, permissions: .writeable)
+    /// Só para o relógio saber que é um iPhone e, bloqueado, procurar do jeito certo.
+    private let marca = CBMutableCharacteristic(type: CBUUID(string: "7C1E0005-5A3B-4F0E-9D52-3F6B8A9C1D20"), properties: .read, value: Data([1]), permissions: .readable)
     private let servico = CBMutableService(type: CBUUID(string: Pacote.servico), primary: true)
+    private static let registro = UInt8(Pacote.Comando.registro.rawValue)
     private var relogios: [UUID: (central: CBCentral, fila: Fila)] = [:]
     private var bytes: [UInt8]?, sessao = 0, versao = 0
 
@@ -20,7 +23,7 @@ final class Transmissor: NSObject, @preconcurrency CBPeripheralManagerDelegate {
 
     func ligar() {
         guard gerente == nil else { return }
-        servico.characteristics = [dados, mapa, comando]
+        servico.characteristics = [dados, mapa, comando, marca]
         gerente = CBPeripheralManager(delegate: self, queue: .main)
     }
 
@@ -49,6 +52,7 @@ final class Transmissor: NSObject, @preconcurrency CBPeripheralManagerDelegate {
 
     func peripheralManagerDidUpdateState(_ g: CBPeripheralManager) {
         relogios = [:]
+        Registro.anotar("bluetooth estado \(g.state.rawValue)")
         switch g.state {
         case .poweredOn: erro = nil; g.removeAllServices(); g.add(servico) // só anuncia depois que o serviço entrar
         case .poweredOff: erro = "Bluetooth desligado"
@@ -65,10 +69,11 @@ final class Transmissor: NSObject, @preconcurrency CBPeripheralManagerDelegate {
 
     func peripheralManager(_ g: CBPeripheralManager, central: CBCentral, didSubscribeTo c: CBCharacteristic) {
         let f = fila(central)
+        Registro.anotar("relógio assinou \(c.uuid == mapa.uuid ? "mapa" : "dados"), cabem \(central.maximumUpdateValueLength)")
         if c.uuid == mapa.uuid { f.querMapa = true } else { f.quer = true }
     }
 
-    func peripheralManager(_ g: CBPeripheralManager, central: CBCentral, didUnsubscribeFrom c: CBCharacteristic) { relogios[central.identifier] = nil; mudou() }
+    func peripheralManager(_ g: CBPeripheralManager, central: CBCentral, didUnsubscribeFrom c: CBCharacteristic) { Registro.anotar("relógio saiu"); relogios[central.identifier] = nil; mudou() }
 
     func peripheralManagerIsReady(toUpdateSubscribers g: CBPeripheralManager) { esvaziar() }
 
@@ -81,7 +86,8 @@ final class Transmissor: NSObject, @preconcurrency CBPeripheralManagerDelegate {
             if f.ola(v, aceitar: aceitar, sessao: sessao, versao: versao) { f.mapear(bytes) }
             esvaziar()
             mudou()
-        } else if f.autorizado, !v.isEmpty { aoComando(v) }
+        } else if v.first == Transmissor.registro { Registro.doRelogio(v.dropFirst()) }
+        else if f.autorizado, !v.isEmpty { aoComando(v) }
     }
 
     /// O primeiro relógio que conectar vira o seu; outros são recusados até tocar em "Trocar relógio".

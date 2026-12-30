@@ -46,15 +46,15 @@ public struct Rede {
     public func caminhos(_ de: Ponto, _ para: Ponto) async throws -> [Rota] { Array(try await pedir([de, para], nil, true).sorted { $0.segundos < $1.segundos }.prefix(3)) }
 
     private func pedir(_ p: [Ponto], _ rumo: Int?, _ alternativas: Bool) async throws -> [Rota] {
-        let u = "https://router.project-osrm.org/route/v1/driving/" + p.map { Rede.n($0.lon, 6) + "," + Rede.n($0.lat, 6) }.joined(separator: ";")
+        let u = "/route/v1/driving/" + p.map { Rede.n($0.lon, 6) + "," + Rede.n($0.lat, 6) }.joined(separator: ";")
             + "?steps=true&geometries=geojson&overview=false" + (alternativas ? "&alternatives=3" : "")
-        if let r = rumo {
-            if let d = try? await baixar(u + "&bearings=\(r),60" + String(repeating: ";", count: p.count - 1)), let l = try? Rota.doOsrm(d), !l.isEmpty { return l }
-            await esperar(1) // sem saída nesse sentido
+        // Dois servidores: se um demorar ou falhar, o outro responde. O sentido da moto é tentado primeiro.
+        for fim in (rumo.map { ["&bearings=\($0),60" + String(repeating: ";", count: p.count - 1)] } ?? []) + [""] {
+            for servidor in ["https://router.project-osrm.org", "https://routing.openstreetmap.de/routed-car"] {
+                if let d = try? await baixar(servidor + u + fim), let l = try? Rota.doOsrm(d), !l.isEmpty { return l }
+            }
         }
-        let l = try Rota.doOsrm(try await baixar(u))
-        if l.isEmpty { throw SemRota() }
-        return l
+        throw SemRota()
     }
 
     /// Endereço dos blocos de mapa, que muda quando o OpenFreeMap atualiza os dados.

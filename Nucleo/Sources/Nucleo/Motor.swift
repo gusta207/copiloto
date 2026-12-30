@@ -30,6 +30,18 @@ public final class Motor {
     /// Para que lado a rota segue aqui.
     public var rumo: Int { Ponto.rumo(rota.ponto(max(0, progresso - 3)), rota.ponto(progresso + 12)) }
 
+    private var contrario = 0, saindo = 0
+    public var contramao: Bool { contrario >= 6 }
+
+    /// Virou para outra rua ou voltou pela mesma: o sentido da moto conta antes de ela se afastar 40 m da rota.
+    public func virou(_ rumoMoto: Int?, _ velocidade: Double, _ precisao: Double) -> Bool {
+        guard let r = rumoMoto, velocidade >= 4 else { contrario = 0; saindo = 0; return false }
+        let g = Avisos.giro(r, rumo)
+        contrario = g > 130 ? contrario + 1 : 0
+        saindo = g > 45 && desvio > 15 + precisao * 0.5 ? saindo + 1 : 0
+        return contrario >= 6 || saindo >= 3
+    }
+
     /// Está em cima da rota, à frente de onde parou? Usado durante a pausa, sem mexer no progresso.
     public func seguiuEmFrente(_ p: Ponto) -> Bool {
         let r = procurar(p, progresso + 80, progresso + 1500)

@@ -168,7 +168,7 @@ public final class Gravador {
     public func terminar() -> Passeio? {
         quebrar()
         p.trechos.removeAll { $0.count < 2 }
-        if p.maxima > 0 && p.maxima < 5 { p.moto = false } // nunca passou de 18 km/h: a pé ou de bicicleta
+        if p.maxima > 0 && p.maxima < 5 && p.media < 3 { p.moto = false } // nunca passou de 18 km/h: a pé ou de bicicleta
         return p.metros >= 200 && !p.trechos.isEmpty ? p : nil
     }
 }

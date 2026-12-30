@@ -17,6 +17,7 @@ public protocol Aparelho: AnyObject {
     func enviar(_ p: Pacote)
     func mapa(_ v: Viagem?, _ b: [UInt8]?)
     func mudou()
+    func anotar(_ t: String)
 }
 
 /// Conduz a viagem: as mesmas regras do app do Android.
@@ -33,8 +34,6 @@ public final class Cerebro {
     private unowned let a: Aparelho
     private var locutor = Locutor(), parada = Parada(), interditadas: [Interdicao] = [], depois: Ponto?
     private var fimRecado = -1.0, ultimaPosicao = 0.0, ultimoRecalculo = -100.0, ultimoSalvo = 0.0, fim: Double?
-    /// Leituras seguidas andando no sentido contrário da rota.
-    private var contrario = 0
     private var simulados = 0.0, seguindo = 0, sessao: Int
     private var centroLivre: Ponto?, baixandoLivre = false, mapaIncompleto = false, tentativaMapa = 0.0, blocosLivres = -1
     private var escrito = (trecho: 0, ponto: 0), ultimaEscrita = 0.0
@@ -132,7 +131,6 @@ public final class Cerebro {
         v.ruas = demonstracao ? Cartografo.demonstracao() : []
         if !demonstracao { Avisos.colocar(avisos, r) }
         motor = Motor(r)
-        contrario = 0
         parada.recomecar()
         viagem = v
         publicar(v, v.paraBytes())
@@ -318,6 +316,7 @@ public final class Cerebro {
 
     /// Cada leitura do GPS.
     public func leu(_ l: Leitor) {
+        if viagem != nil { a.anotar("G \(Rede.n(l.onde.lat, 5)),\(Rede.n(l.onde.lon, 5)) p\(Int(l.precisao)) v\(l.kmh) r\(l.rumo.map { "\(Int($0))" } ?? "-")" + (motor.map { " em \(Int($0.progresso)) desvio \(Int($0.desvio))\($0.fora ? " FORA" : "")" } ?? "") + (pausada ? " pausado" : "")) }
         precisao = l.precisao
         rodou(l)
         guard let v = viagem, l.precisao > 0, l.precisao <= 50 else { return }
@@ -342,9 +341,7 @@ public final class Cerebro {
         if viagem !== v || pausada || m.chegou { return }
         anotar()
         let tremor = !m.fora && tremeu(l, m.gps), longe = tremor ? false : m.atualizar(l.onde, l.precisao)
-        // Voltar pela mesma rua não afasta da rota, mas também é sair dela.
-        contrario = l.velocidade ?? 0 >= 4 && l.rumo.map { Avisos.giro(arredonda($0), m.rumo) > 130 } ?? false ? contrario + 1 : 0
-        let volta = contrario >= 6, saiu = longe || volta
+        let virou = m.virou(l.rumo.map(arredonda), l.velocidade ?? 0, l.precisao), saiu = longe || virou
         if saiu { parada.desviou(a.agora) }
         if parada.parou(l.onde, a.agora) { // no posto, por exemplo
             pausada = true; pausaAutomatica = true // o GPS continua ligado para perceber a volta
@@ -365,9 +362,10 @@ public final class Cerebro {
             guard let eu = self else { return }
             let nova = try? await eu.rede.rota(l.onde, v.destino, rumo: r, evitar: evitar)
             eu.recalculando = false
-            guard let atual = eu.viagem, atual.sessao == v.sessao, eu.motor === m, m.fora || volta && eu.contrario > 0 else { return } // encerrou ou voltou sozinho à rota
+            eu.a.anotar(nova.map { "recalculou \(Int($0.total)) m" } ?? "recalcular falhou")
+            guard let atual = eu.viagem, atual.sessao == v.sessao, eu.motor === m, m.fora || virou else { return } // encerrou ou voltou sozinho à rota
             eu.semInternet = nova == nil
-            if let n = nova { eu.trocarRota(atual, n) } else if volta { eu.responder("Sentido contrário. Faça o retorno") }
+            if let n = nova { eu.trocarRota(atual, n) } else if m.contramao { eu.responder("Sentido contrário. Faça o retorno") }
         }
     }
 
@@ -378,6 +376,7 @@ public final class Cerebro {
 
     public func comando(_ b: [UInt8]) {
         guard let c = b.first.flatMap({ Pacote.Comando(rawValue: Int($0)) }) else { return }
+        a.anotar("comando do relógio \(b.prefix(2).map { "\($0)" }.joined(separator: " "))")
         func lugar(_ de: Int) -> Ponto { var l = Leitura(Array(b[de..<(de + 8)])); return Ponto(Double(l.inteiro()) / 1e6, Double(l.inteiro()) / 1e6) }
         switch c {
         case .pausar: pausar(true)
