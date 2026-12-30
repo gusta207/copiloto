@@ -18,6 +18,18 @@ enum Cena {
     /// Passeios inventados sobre um caminho de verdade.
     static func montar(_ c: Central) {
         if !nome.isEmpty, c.cerebro.viagem != nil { c.cerebro.encerrar(); c.cerebro.passeioPronto = nil }
+        if nome == "mapas", c.cofre.regioes.isEmpty {
+            Task {
+                for (n, p, r) in [("Teresina", Ponto(-5.0892, -42.8016), 12000.0), ("Fortaleza", Ponto(-3.7600, -38.5300), 40000.0)] {
+                    let t = Date()
+                    do { try await c.baixarArea(n, p, r) { _ in } } catch { print("AREA \(n) falhou \(error)"); continue }
+                    print("AREA \(n) \(c.cofre.regioes.last?.bytes ?? 0) bytes em \(Int(-t.timeIntervalSinceNow)) s")
+                }
+                let quantos = (try? await Regiao.avisos(c.cerebro.rede, Ponto(-3.7600, -38.5300), 40000))?.count ?? -1
+                try? c.cofre.guardar("Fortaleza, \(quantos) avisos", Regiao(Ponto(-3.76, -38.53), raio: 1000), [])
+                c.mudou()
+            }
+        }
         guard ["passeios", "tudo", "ano", "resumo", "analise", "enviar", "inicio"].contains(nome), c.cofre.passeios().isEmpty else { return }
         c.cofre.salvar(Lugar(nome: "Casa", onde: Ponto(-5.0712, -42.7785)))
         Task {

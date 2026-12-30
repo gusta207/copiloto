@@ -13,6 +13,7 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
     @Published var noite = true
 
     private let gerente = CLLocationManager(), internet: URLSession, cache: URL
+    private var mandando = false
     private var modo = ModoGps.desligado, pedindo = false, ativo = true, relogio: Timer?
     private var modelo: Task<String, Error>?
 
@@ -132,6 +133,12 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
         var q = p
         q.bateria = max(0, Int(UIDevice.current.batteryLevel * 100))
         transmissor.enviar(q)
+        let ia = transmissor.andamento != nil && transmissor.conectado
+        if ia || mandando { // a tela acompanha e não apaga no meio
+            if ia != mandando { mandando = ia; Registro.anotar(ia ? "mandando mapa ao relógio" : "mapa entregue ou interrompido") }
+            UIApplication.shared.isIdleTimerDisabled = ia || cerebro?.viagem != nil && !cerebro.pausada
+            mudou()
+        }
     }
 
     func mapa(_ v: Viagem?, _ b: [UInt8]?) { transmissor.definir(v, b) }

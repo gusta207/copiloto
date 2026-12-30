@@ -11,7 +11,7 @@ struct TelaMapas: View {
         List {
             Section {
                 Button { novo = true } label: { Label("Baixar mapa de uma área", systemImage: "square.and.arrow.down") }
-            } footer: { Text("O iPhone baixa o mapa e manda para o relógio. Depois, toque na tela do relógio sem o celular e escolha \"Só rodar\".") }
+            } footer: { Text("O iPhone baixa o mapa e manda para o relógio por Bluetooth, em alguns minutos. Deixe o Copiloto aberto nos dois até terminar. Depois, toque na tela do relógio sem o celular e escolha \"Só rodar\".") }
             if !c.cofre.regioes.isEmpty {
                 Section("Seus mapas") {
                     ForEach(c.cofre.regioes) { f in
