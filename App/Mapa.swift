@@ -60,7 +60,7 @@ struct Mapa: UIViewRepresentable {
 
     @MainActor final class Dono: NSObject, MKMapViewDelegate, UIGestureRecognizerDelegate {
         var dono: Mapa?
-        private var eu: Marcador?, desenho = "", enquadrado = "", feitos: [Marcador] = [], cursor: Marcador?, avisos: [Marca] = [], visiveis: [Marcador] = [], rumo = 0, frente = 90.0, seguia = false, tocando = false, curvaFeita: Double?, curva: Linha?
+        private var eu: Marcador?, desenho = "", enquadrado = "", feitos: [Marcador] = [], cursor: Marcador?, avisos: [Marca] = [], visiveis: [Marcador] = [], rumo = 0, alvo: [Double] = [], longe = false, medio = false, seguia = false, tocando = false, curvaFeita: Double?, curva: Linha?
 
         func medir(_ m: MKMapView) {
             let t0 = Date()
@@ -91,7 +91,7 @@ struct Mapa: UIViewRepresentable {
         func atualizar(_ m: MKMapView, _ novo: Quadro) {
             var q = novo
             if tocando { q.seguir = .nao }
-            let borda = UIEdgeInsets(top: q.topo, left: 12, bottom: q.base + 8, right: 12) // o nome do mapa fica acima do painel
+            let borda = UIEdgeInsets(top: q.seguir == .direcao ? 100 : q.topo, left: 12, bottom: q.base + 8, right: 12) // o nome do mapa fica acima do painel
             if m.layoutMargins != borda { m.insetsLayoutMarginsFromSafeArea = false; m.layoutMargins = borda }
             desenhar(m, q)
             if q.avisos.count != avisos.count || q.avisos.last != avisos.last { avisos = q.avisos; mostrarAvisos(m) }
@@ -99,34 +99,33 @@ struct Mapa: UIViewRepresentable {
             rumo = q.rumo
             let primeira = eu == nil
             if primeira { let e = Marcador(.eu, p); eu = e; m.addAnnotation(e) }
-            // Um segundo de animação, o intervalo do GPS: a moto desliza em vez de pular.
             let salto = Ponto.metros(p, Ponto(eu!.coordinate.latitude, eu!.coordinate.longitude))
-            if seguia && !primeira && q.seguir == .direcao { acertar(m, q) }
-            let anda = { self.eu!.coordinate = p.coord; if q.seguir != .nao { m.camera = self.camera(q, p, m) } }
-            if primeira || salto > 400 { anda() } else { UIView.animate(withDuration: 1, delay: 0, options: [.curveLinear, .allowUserInteraction, .beginFromCurrentState], animations: anda) }
-            // Ao começar a seguir, acerta na hora; depois vai corrigindo a cada segundo.
-            if q.seguir == .direcao && !seguia { for _ in 0..<3 { acertar(m, q); m.camera = camera(q, p, m) } }
-            seguia = q.seguir == .direcao && m.bounds.height > 100
+            if q.kmh > (longe ? 64 : 70) { longe = true } else { longe = false }
+            if q.kmh > (medio ? 39 : 45) { medio = true } else { medio = false }
+            // Só mexe se algo mudou de verdade; parado, a tela fica imóvel mesmo atualizando várias vezes por segundo.
+            let novoAlvo = [p.lat, p.lon, q.seguir == .nao ? 0 : 1, Double(q.rumo), longe ? 2 : medio ? 1 : 0, Double(q.base), Double(q.topo), Double(m.bounds.height)]
+            let comecou = q.seguir != .nao && !seguia
+            if primeira || comecou || novoAlvo != alvo {
+                // Um segundo de animação, o intervalo do GPS: a moto desliza em vez de pular.
+                let anda = { self.eu!.coordinate = p.coord; if q.seguir != .nao { m.camera = self.camera(q, p, m) } }
+                if primeira || comecou || salto > 400 { anda() } else { UIView.animate(withDuration: 1, delay: 0, options: [.curveLinear, .allowUserInteraction, .beginFromCurrentState], animations: anda) }
+                alvo = novoAlvo
+            }
+            seguia = q.seguir != .nao && m.bounds.height > 100
             girar(m)
         }
 
-        /// Mede onde a moto apareceu na tela e corrige: ela deve ficar logo acima do painel, em qualquer iPhone.
-        private func acertar(_ m: MKMapView, _ q: Quadro) {
-            guard let e = eu, m.bounds.height > 100 else { return }
-            let c = e.coordinate, a = m.camera.heading * .pi / 180
-            let y = m.convert(c, toPointTo: m).y, y50 = m.convert(CLLocationCoordinate2D(latitude: c.latitude + cos(a) * 50 / 111195, longitude: c.longitude + sin(a) * 50 / 111195 / cos(c.latitude * .pi / 180)), toPointTo: m).y
-            guard y - y50 > 5 else { return }
-            let alvo = m.bounds.height - m.safeAreaInsets.bottom - 6 - q.base - 52
-            frente = max(-150, min(500, frente + Double((alvo - y) * 50 / (y - y50)) * 0.9))
-        }
-
         private func camera(_ q: Quadro, _ p: Ponto, _ m: MKMapView) -> MKMapCamera {
-            let livre = Double(q.topo - q.base) / 2 // o meio da parte que os painéis não cobrem
+            let h = Double(max(100, m.bounds.height)), foco = h / 2 / tan(15 * .pi / 180) // a lente do mapa abre 30 graus
             if q.seguir == .norte {
-                let d = 1500.0, porPonto = 2 * d * tan(15 * .pi / 180) / Double(max(1, m.bounds.height))
-                return MKMapCamera(lookingAtCenter: Ponto(p.lat + livre * porPonto / 111195, p.lon).coord, fromDistance: d, pitch: 0, heading: 0)
+                let d = 1500.0, livre = Double(q.topo - q.base) / 2 // o meio da parte que os painéis não cobrem
+                return MKMapCamera(lookingAtCenter: Ponto(p.lat + livre * d / foco / 111195, p.lon).coord, fromDistance: d, pitch: 0, heading: 0)
             }
-            let d = q.kmh > 70 ? 900.0 : q.kmh > 45 ? 650 : 480, a = Double(q.rumo) * .pi / 180
+            // Quanto olhar à frente para a moto cair logo acima do painel, em qualquer iPhone. É conta de perspectiva, sem medir a tela:
+            // medir com o mapa andando dá a posição atrasada, e a correção faz o mapa balançar.
+            let d = longe ? 900.0 : medio ? 650 : 480, a = Double(q.rumo) * .pi / 180, inclina = 50 * Double.pi / 180
+            let meio = (Double(m.layoutMargins.top) + h - Double(m.layoutMargins.bottom)) / 2, abaixo = h - Double(m.safeAreaInsets.bottom) - 6 - Double(q.base) - 52 - meio
+            let frente = abaixo * d / (foco * cos(inclina) + abaixo * sin(inclina))
             return MKMapCamera(lookingAtCenter: Ponto(p.lat + cos(a) * frente / 111195, p.lon + sin(a) * frente / 111195 / cos(p.lat * .pi / 180)).coord, fromDistance: d, pitch: 50, heading: Double(q.rumo))
         }
 
