@@ -1,0 +1,24 @@
+name: Mapa
+on:
+  push: { branches: [main], paths: ['mapa/**', '.github/workflows/mapa.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  mapa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install osmium-tool > /dev/null
+          pip install -q osmium shapely
+          mkdir -p saida; exec > >(tee saida/log.txt) 2>&1
+          curl -sSfLo n.pbf https://download.geofabrik.de/south-america/brazil/nordeste-latest.osm.pbf; ls -la n.pbf
+          osmium extract -s smart -b -46.6,-11.4,-39.9,-2.4 n.pbf -o a.pbf
+          osmium tags-filter a.pbf w/highway a/natural=water a/waterway=riverbank r/admin_level=4 -o b.pbf; ls -la b.pbf
+          python3 mapa/gerar.py b.pbf saida/mapa.bin; ls -la saida
+      - if: always()
+        run: |
+          cd saida && git init -q -b mapa && git add -A
+          git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Mapa de ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" mapa

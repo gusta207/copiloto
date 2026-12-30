@@ -1,6 +1,6 @@
 name: iPhone
 on:
-  push: { branches: [main] }
+  push: { branches: [main], paths-ignore: ["mapa/**", ".github/workflows/mapa.yml"] }
   workflow_dispatch:
 permissions:
   contents: write
