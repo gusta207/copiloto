@@ -1,0 +1,1219 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Copiloto.xcodeproj -scheme Copiloto -configuration Debug -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath ds CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphonesimulator26.5
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Nucleo: /Users/runner/work/copiloto/copiloto/Nucleo
+
+2027-01-02 00:28:35.544 xcodebuild[3735:14744] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'Copiloto' in project 'Copiloto'
+        ➜ Explicit dependency on target 'Nucleo' in project 'Nucleo'
+    Target 'Nucleo' in project 'Nucleo'
+        ➜ Explicit dependency on target 'Nucleo' in project 'Nucleo'
+    Target 'Nucleo' in project 'Nucleo' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/copiloto/copiloto/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 436b4a56490c93d667b7410a708e0fe4
+Build description path: /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/XCBuildData/436b4a56490c93d667b7410a708e0fe4.xcbuilddata
+CreateBuildDirectory /Users/runner/work/copiloto/copiloto/ds/Build/Products
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-create-build-directory /Users/runner/work/copiloto/copiloto/ds/Build/Products
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-create-build-directory /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-create-build-directory /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto-f7b78ced6f7aede1d011f95b1db760de-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto-f7b78ced6f7aede1d011f95b1db760de-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-create-build-directory /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-create-build-directory /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-create-build-directory /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks
+
+CreateBuildDirectory /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-create-build-directory /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo_const_extract_protocols.json (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.SwiftFileList (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.SwiftConstValuesFileList (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.LinkFileList (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-OutputFileMap.json (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo_const_extract_protocols.json (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.SwiftFileList (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.SwiftConstValuesFileList (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.LinkFileList (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-OutputFileMap.json (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.modulemap (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.DependencyStaticMetadataFileList (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.DependencyMetadataFileList (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.DependencyMetadataFileList
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/Nucleo.modulemap /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.modulemap (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.modulemap /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto_const_extract_protocols.json (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.SwiftFileList (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.SwiftConstValuesFileList (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.LinkFileList (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-OutputFileMap.json (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto_const_extract_protocols.json (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.SwiftFileList (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.SwiftConstValuesFileList (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.LinkFileList (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-OutputFileMap.json (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto.hmap (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto.hmap
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto.DependencyStaticMetadataFileList (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto.DependencyMetadataFileList (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-project-headers.hmap (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-own-target-headers.hmap (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-generated-files.hmap (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-target-headers.hmap (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-non-framework-target-headers.hmap (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibPath-normal-x86_64.txt (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibPath-normal-arm64.txt (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibInstallName-normal-x86_64.txt (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibInstallName-normal-arm64.txt (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    write-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /bin/mkdir -p /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app
+
+SwiftDriver Nucleo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Nucleo -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -package-name nucleo -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo_const_extract_protocols.json -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-Swift.h -working-directory /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver Nucleo normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Nucleo -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -package-name nucleo -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo_const_extract_protocols.json -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-Swift.h -working-directory /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ptrauth-1XN7B6HQAU86NSL09UCMJ1BZ0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_float-29VD0Y0IYB3ABVI43RZW2DAPS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdbool-8LAP94XLHVZBJWV93K8JXXXY9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ptrcheck-556AS54AUYVU34BV9HUZHA30H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stddef-XCGPDOXIXA53GO06460JP9U6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_SwiftConcurrencyShims-CT3PT0DX8YY8MKQRAI01R0IEH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ptrauth-ET5MTVEATZ9COI2SBF8AHYS79.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/SwiftShims-EY2YDPG8LLK001HU5730SBE2I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_float-1PEGIB3CF352GAJB3G4DHFX50.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdarg-99KXZVJNVU8W0JVOP0IUBLKFJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_AvailabilityInternal-BBTLS7PPPWY0V00DFLU4940ZR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdarg-1PXVWG16KC1XJOMGO0AM447H1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_SwiftConcurrencyShims-9I38F4LY604DZPWNAO2007875.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdbool-3KL2M3AYERIX2A7DX6IQJGMM1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_AvailabilityInternal-EY131EO03ED41MY28PJN2J9R7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stddef-RE9X8BGT8G42Y98ELCHZF2TN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/SwiftShims-6N2V1KXLCVFOJNRB11POYV5S0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ptrcheck-9NGH5RGRQODAWKCOTM6LCUMS0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation1-6E69GZ7AFKHLR0X1R0VEGFKSJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation1-DKOM6YT02NRQVDSDUA1BMBS76.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation2-9GFF49HHE8RD084KQCKDCYLQX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_limits-CWF0EA0RQA1ZZBC2WOLQORFL2.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_limits-3RPJLBJVLHPZHJM0T8OUCB0JA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation2-5283932C2OLBJO03L435MH5OY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/sys_types-86QP7R195QG4WAW5A3YDR6FE8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdint-BJM4TCKCZT5BRKWI7EK575FVC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/sys_types-3BLBMLXAEGNJQKQFGR26Q8HKO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdint-F2ZLEC17EPEF3T0THEUSSYXAT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation3-19STQGKGP10URJPNHATX4U5AP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation3-D05H4C43BEZ9O6VLNS0Y8XLGE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_inttypes-DUUN729XFLBICTPUXPC00WT5G.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_inttypes-DIXZYY11S3DIF280LXWQ4YZ1W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Darwin-6AHEB7KO40PVW6B5GP931UYBZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Darwin-3R6ERTM7PRP9Z9CCKI8D4CWBS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ObjectiveC-2M2VEZFU8KCX8KH4YPQXKVUSS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Compression-4UD40T4NKBI22QVPW3AMZZ5J9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Compression-B16L62YMOUR8T6IKTI0AASPX0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ObjectiveC-5SSEVXYVOMH41G26F6FAS37S0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os_object-XGGTB5ELGKFHG3LY08O1CCMU.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os_object-92IA1DNZMZKBA622QY4JLJKAB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os_workgroup-2ASBLXF3CQV4JQDAB9URL60Q9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os_workgroup-3QMNATX60JQAMX5VFNFKI3PXH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Dispatch-31QP9UL0T3BL7OZTA2EKW0FSS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Dispatch-174XYHK1E1UKJF404QODXOSDR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreFoundation-5WD0QEJ4DR1VR4N59HX0280FN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/XPC-9VK4FQK6W69HYIU00HUOX87E7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/XPC-C8238MS1YOCS5RL7CYNEQBI50.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreFoundation-47SX2CMKY0MA6TEUMYBX0L3BS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Security-5FB02FJFZ06ASBK9DVNHNKYLG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CFNetwork-6DGDG0N16T4TBQ57VX2C5APIF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CFNetwork-9AI2S8JPX5LMRU8L0OWOEFQMS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Security-CJAFHP0T61C7CIG2OQEE5NP8C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Foundation-33GD89EHZTDTATLIY6J4GWXV0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Foundation-3T1YWM76ENUXQPZWE0TVW086P.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Nucleo (in target 'Nucleo' from project 'Nucleo')
+EmitSwiftModule normal arm64 (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Passeio.swift,\ Rede.swift,\ Regiao.swift,\ Rota.swift,\ Viagem.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Passeio.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Rede.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Regiao.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Rota.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Viagem.swift (in target 'Nucleo' from project 'Nucleo')
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Passeio.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Rede.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Regiao.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Rota.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Viagem.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Enderecos.swift,\ Fila.swift,\ Locutor.swift,\ Malha.swift,\ Motor.swift,\ Pacote.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Enderecos.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Fila.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Locutor.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Malha.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Motor.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Pacote.swift (in target 'Nucleo' from project 'Nucleo')
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Enderecos.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Fila.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Locutor.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Malha.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Motor.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Pacote.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ Nucleo (in target 'Nucleo' from project 'Nucleo')
+EmitSwiftModule normal x86_64 (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Nucleo (in target 'Nucleo' from project 'Nucleo')
+
+SwiftDriver\ Compilation\ Requirements Nucleo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Nucleo -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -package-name nucleo -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo_const_extract_protocols.json -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-Swift.h -working-directory /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Passeio.swift, Rede.swift, Regiao.swift, Rota.swift, Viagem.swift (in target 'Nucleo' from project 'Nucleo')
+
+SwiftCompile normal x86_64 Compiling\ Passeio.swift,\ Rede.swift,\ Regiao.swift,\ Rota.swift,\ Viagem.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Passeio.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Rede.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Regiao.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Rota.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Viagem.swift (in target 'Nucleo' from project 'Nucleo')
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Passeio.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Rede.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Regiao.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Rota.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Viagem.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftmodule (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftmodule /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Compiling Enderecos.swift, Fila.swift, Locutor.swift, Malha.swift, Motor.swift, Pacote.swift (in target 'Nucleo' from project 'Nucleo')
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftdoc (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftdoc /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.abi.json (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.abi.json /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftsourceinfo (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftsourceinfo /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal x86_64 Compiling\ Avisos.swift,\ Bloco.swift,\ Bytes.swift,\ Cartografo.swift,\ Cerebro.swift,\ Cofre.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Avisos.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Bloco.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Bytes.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cartografo.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cerebro.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cofre.swift (in target 'Nucleo' from project 'Nucleo')
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Avisos.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Bloco.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Bytes.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cartografo.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cerebro.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cofre.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 Compiling\ Enderecos.swift,\ Fila.swift,\ Locutor.swift,\ Malha.swift,\ Motor.swift,\ Pacote.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Enderecos.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Fila.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Locutor.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Malha.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Motor.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Pacote.swift (in target 'Nucleo' from project 'Nucleo')
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Enderecos.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Fila.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Locutor.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Malha.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Motor.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Pacote.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for Nucleo (in target 'Nucleo' from project 'Nucleo')
+
+SwiftDriver\ Compilation\ Requirements Nucleo normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Nucleo -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -package-name nucleo -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo_const_extract_protocols.json -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-Swift.h -working-directory /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Passeio.swift, Rede.swift, Regiao.swift, Rota.swift, Viagem.swift (in target 'Nucleo' from project 'Nucleo')
+
+SwiftCompile normal arm64 Compiling\ Avisos.swift,\ Bloco.swift,\ Bytes.swift,\ Cartografo.swift,\ Cerebro.swift,\ Cofre.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Avisos.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Bloco.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Bytes.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cartografo.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cerebro.swift /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cofre.swift (in target 'Nucleo' from project 'Nucleo')
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Avisos.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Bloco.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Bytes.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cartografo.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cerebro.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/Nucleo/Sources/Nucleo/Cofre.swift (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/Nucleo-Swift.h /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-Swift.h /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-Swift.h (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-Swift.h -arch x86_64 /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-Swift.h -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/Nucleo-Swift.h
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Avisos.swift, Bloco.swift, Bytes.swift, Cartografo.swift, Cerebro.swift, Cofre.swift (in target 'Nucleo' from project 'Nucleo')
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftmodule (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftmodule /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftdoc (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftdoc /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.abi.json (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.abi.json /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftsourceinfo (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftsourceinfo /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+MkDir /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/unthinned (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /bin/mkdir -p /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/thinned (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /bin/mkdir -p /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/copiloto/copiloto/App/Assets.xcassets (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/copiloto/copiloto/App/Assets.xcassets --compile /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region pt-BR --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.gustavo.copiloto --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app /Users/runner/work/copiloto/copiloto/App/Assets.xcassets (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/copiloto/copiloto/App/Assets.xcassets --compile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region pt-BR --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Enderecos.swift, Fila.swift, Locutor.swift, Malha.swift, Motor.swift, Pacote.swift (in target 'Nucleo' from project 'Nucleo')
+
+SwiftDriver\ Compilation Nucleo normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Nucleo -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -package-name nucleo -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo_const_extract_protocols.json -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-Swift.h -working-directory /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver Copiloto normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Copiloto -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-generated-files.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-own-target-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto-f7b78ced6f7aede1d011f95b1db760de-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-project-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-Swift.h -working-directory /Users/runner/work/copiloto/copiloto -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Binary/Nucleo.o normal x86_64 (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -r -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -F/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftmodule @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-linker-args.resp -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Binary/Nucleo.o
+
+SwiftDriverJobDiscovery normal arm64 Compiling Avisos.swift, Bloco.swift, Bytes.swift, Cartografo.swift, Cerebro.swift, Cofre.swift (in target 'Nucleo' from project 'Nucleo')
+
+SwiftDriver Copiloto normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Copiloto -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-generated-files.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-own-target-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto-f7b78ced6f7aede1d011f95b1db760de-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-project-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-Swift.h -working-directory /Users/runner/work/copiloto/copiloto -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation Nucleo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Nucleo -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -package-name nucleo -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo_const_extract_protocols.json -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-Swift.h -working-directory /Users/runner/work/copiloto/copiloto/Copiloto.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Binary/Nucleo.o normal arm64 (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -r -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -F/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftmodule @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-linker-args.resp -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Binary/Nucleo.o
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ptrauth-C7ZPO2XJ64BLD8QC5A3BV99SH.pcm
+
+CreateUniversalBinary /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.o normal arm64\ x86_64 (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Binary/Nucleo.o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Binary/Nucleo.o -output /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.o
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stddef-7KHPZ11CMFA9FMJUZWIAIEXR6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdarg-DSRW0DBHUECKNN8AP0LLBKR4B.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdbool-BJ4XAD6QVT3Q5K0F0O8MXKWDF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/SwiftShims-442XQFO8YZFRFRXDVP8PTUDUM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_AvailabilityInternal-39L16LSDTT23PTUBLXUSY91N4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_SwiftConcurrencyShims-D0JGPYDAGXMJB4134HACX3IJ3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_float-H2M9XZSR31O82QRXP29X22N2.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ptrcheck-5JZ2ZJ62ACO8S3415E14YSXSL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ptrcheck-6QNOSL29GZP6VW1CKXT38VY6N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdarg-3AISOSADGEAXHJ7BBH5W89NWO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stddef-4X6FV5MVP7V533P33MS7TJU64.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_SwiftConcurrencyShims-EDC29B5MXL09ASGKRXPK2GJ2H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_float-ENQCZY857S4BNY2IN70SVOHN4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_AvailabilityInternal-ERFNKTJV82LPPUUFHWFQDWMAB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdbool-3CUJNTZ71U38RAK6A4ZJU1ORE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/DeveloperToolsSupport-EI5ORBIXG25W1P6KZ53RVR4GK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation1-D90JV75E51U72X473YM2SKLXC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ptrauth-8XVXOAFDRGJRYTAQKG8QIGO9B.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation1-5B2SM6PNKGDO3O22IYS191T2N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/SwiftShims-5G1GVDRSY784Z5RR1HY3C0TNC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation2-EMQ92IDL0O8DQ49J9PA3PN5R6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation2-EHOQABJPO0OOOR5YE0OG0IOTR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ExtensionFoundation-AYDYNAXMRUWOFHX56B8TLET62.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdint-EE42R37G6THGYPZZGSA51JPI0.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/sys_types-BR9XT3SJZ86U2FBUY72VV83HL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/sys_types-2PAGDKM6IKNN5EYY9M1RLJGUW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_intrinsics-24NAH9SS7LJ4O3K6T8N67LLY1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdatomic-B467AYK12HU3UJDXX034CMGNH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdint-PCL2K5P740VBQCP689GNFU2V.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ExtensionFoundation-4MB6N1T0WRIG3PIKPSMQPD05A.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation3-ETEGEGVC1ZA5BJL9KN6SSC4D5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_stdatomic-995X7D6ZME1YRV7UZ5ATIZB7D.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_inttypes-4XWS52K76M5LDZ83VKV8M7SZS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_intrinsics-4WMNZ3M80ZVD6VG1JF35H884M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_tgmath-8T0FQVPRG0OWFZODST6C5OOGF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_tgmath-5Z8FHQWYHPBVT0C05A5ZTL9Y1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/simd-B0PU647M7OAL60QSIEID2KTM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_DarwinFoundation3-8CHT3WWWEYCM48891VZ8EJFOD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/simd-5FRZ3JU1M8F56X7J2GP6ZNCKN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_inttypes-CHKHUC59HQXQ3ATIIFJF8A5XO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Spatial-CH7GCS0DG6XCP5HC74EC6SXVJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_limits-DUGF1C6RFP2VF34RTFUWS5OJA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_Builtin_limits-CNVPBNPFAKIDVDK5KE086XZ0E.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Darwin-5G2O1F8DTN9YQ119B4VDUZEMB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Darwin-68JDOGGJ3BZJQI2QAKA5R49WB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Spatial-D3SUYBHFFC6VHPPEHEZVO9JZB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Compression-F3IKM25APW3LCN9NLIOR8XR23.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Compression-AR24CR8DE0ZBLT6PXBVZGVRWM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ObjectiveC-370M33B8XUUVYOVWZU1TUXLC0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/MachO-ET9CBFZ6PADLRV7MLWLAOVW14.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/MachO-931UJ7N1WSGNAX03MO30HQQQR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ObjectiveC-1XQHYTLD8VTVNDGNAAAVSIBC4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os_object-F1XXLV71NG9X077ZQM5AQW5GH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/DeveloperToolsSupport-7GXO3VS4D9R7B9L64UIC6B5T5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os_object-EIEZZTKKRFM82A6SJAT96I3FF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os_workgroup-B9OGKW0VEF1WMVNHYPVGN5IBY.pcm
+
+LinkAssetCatalog /Users/runner/work/copiloto/copiloto/App/Assets.xcassets (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-linkAssetCatalog --thinned /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app --plist-output /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Assets.car (in target 'Copiloto' from project 'Copiloto')
+note: Emplaced /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/AppIcon60x60@2x.png (in target 'Copiloto' from project 'Copiloto')
+note: Emplaced /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/AppIcon76x76@2x~ipad.png (in target 'Copiloto' from project 'Copiloto')
+
+ExtractAppIntentsMetadata (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.70MTvr/Metal.xctoolchain --module-name Nucleo --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier nucleo.Nucleo --output /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.appintents --target-triple arm64-apple-ios17.0-simulator --target-triple x86_64-apple-ios17.0-simulator --binary-file /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.o --dependency-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo_dependency_info.dat --dependency-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo_dependency_info.dat --stringsdata-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.SwiftFileList --source-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.SwiftFileList --metadata-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Nucleo.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-02 00:28:57.368 appintentsmetadataprocessor[4389:16723] Starting appintentsmetadataprocessor export
+2027-01-02 00:28:57.403 appintentsmetadataprocessor[4389:16723] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os_workgroup-BI138POQ29G1Z588K3IVG94II.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Dispatch-9O0PGEOPSTCNTOMMD2AO60DJD.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Dispatch-6CCK6K6RSTXFE8Q7QJMC95710.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreFoundation-BFLHLQZNTHIMSF0O6YD6MUIRF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/XPC-13RQ3V5FQAODM34XW2M4020B5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/dnssd-7V1OTJOWA2VUZBY16N6MNTUTL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/XPC-53KBJAFCJBP0JGLVT9JPRWUIH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreFoundation-CEPWGBCOCRRCAG6B6JIER39SZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os-DUVEXFRUZ7AVCEB4AWPW1B0S4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/dnssd-5D47GU1BF3MWFN5FL967A9A69.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CFNetwork-C0H230N7WQHQ6DOAFQEHBMXPT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Security-4UKFBVQUT68L2AH5ZGUB39INS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreGraphics-63OBO3GS4KD147AY6EMW2UV11.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CFNetwork-EWDUPPG447D99L1BQBUVGOIWF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreGraphics-BQE2F3QFDTRGTDLXD8CPCNOEC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Foundation-5W498O2K5SET35LVSBHN1VFBZ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Security-6RGSN2C06QTDUAW225LPXKYUY.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ImageIO-2MAGCCPBBY16S3NINKF6Z0Q0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreText-9IJZD2E2HTFJKOJ90FJJJMH4P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/ImageIO-F1CHBTQITA354MJGDCY3SDYQN.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/os-48XANWESUAN14H8QDD2AXL1JG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreText-2I4TH4PO1T8V4UE06LUQ2RYMF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Foundation-6NJA0V7W4J0OCUHPZJQXVKRUI.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreAudioTypes-BGMOPLT9ZBXQR4VSC30L5WPK9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreAudioTypes-9VMF3D5CGN3QPIAIAO953NBB3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreAudio-F300CDHP8DNBDC544300WVWW9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreAudio-6X15L80EX1S7JABPU8B9RD20K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreData-11PGLM3WNTMT07YS3FECCL3D0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreBluetooth-7OIK51FX7DAVLKKCYGNK3OZL8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Accessibility-57NLZ2LBF0PHG4WJ1AQQ8KSFN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/DataDetection-OQIO4RD1OY3QRMY62JM0O1PP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/FileProvider-BE5PWF9O35V4SBGKSPQJZPIFW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/UniformTypeIdentifiers-8JPV9S608KTU9M19CCINX1V3N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreData-7RP668H84Y8VWTOGICTJFU56G.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/FileProvider-C8VJR5ZHDQFHNRJT76LRLO9EY.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_LocationEssentials-BDBKK18EH7UJ6JH2FSJOFI3VB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/UserNotifications-4DK54RKAN2VFCHUE4LVJ40K8J.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/IOSurface-BR4WGOBI08RLB75VX71LMBU91.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreLocation-64KAUD7F4BBCOHH020WCZRE15.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/UIUtilities-3RRMGQ4DA1F87BXCI6CVU3ZD7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Network-6XFNQQWIY1X1I9J1AX12ILPW7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/UserNotifications-EU4K2RFVP6Y9BNFV8UU0VBVP2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreTransferable-BVXIL4NIN4UM8HU96SVO51RGR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/UIUtilities-877MRXW54VVJ1A0MAGSPVKLBO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/UniformTypeIdentifiers-3JK3JL2GBUW0JVIGXM7YEGAYG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/AVRouting-C0TBQ38K99K6CCURT2IDZO9P9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/OSLog-74RFJL71WURO16Q3FYDTBHYYW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Accessibility-6OW9U8GIQHVYQF92HWN4NLBL5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/DataDetection-BU04P5OI9ONXVYHBYZ38RMHO6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreMIDI-5SPK4W8LHG57E4R5RIYV05BO2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Symbols-9U67RGNADJ5CRRIK4RK4TB7NE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreBluetooth-2C05NDS3RKKY0ZP7DL7P4RI41.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Metal-QFFM8NNL5N51KEYFWIO7IEWO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/_LocationEssentials-94NX872PV107E8F85H6E16Z06.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/AudioToolbox-BOY3G96A0OLQMODT6HD5S2D5N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/OSLog-E7TLCJ0V0HI8HWWQ9DASY1MLT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreLocation-89U2VS2EXQMD4BEUIBQMWD1GG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreTransferable-DWKESWCPF9X80DR4UWMB80WGW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Symbols-CK4BVOEEEVKKOSSAX7F14PS17.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreMIDI-8ZHQQ2DRIBOUFGRTMIYWRXOSJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Network-1HHL773GS19DHIAHRWBP0TREO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/OpenGLES-3KCW86WP6DACT34WCKQBAR14O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/IOSurface-1WER0L64DZBKZEFRLJNVJUMP5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/AudioToolbox-AYENPG1X134QVYMW49VRPXNWV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/AVRouting-AFUPSRKOP017V97ARZIKLNKCB.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreVideo-E9CVHXGBWCOGCD3QU4TDG0W7J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Metal-3GVRA591BCKAVDNA4Q74UQAVM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/OpenGLES-1JVRTOVVXDFYY1O27B271NCDP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreImage-2CQM3Y3RDFYBTCQUAUJCO5POM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/QuartzCore-9VUY1JTS4XN52LGM22I8KYOBY.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreMedia-BVWV9CE72PHUY11R8J8FYSB6F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreVideo-5A1MLB3R2O0UP3HPQH26FBGOV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/UIKit-DC2NKJVQOLN6A2IU1H2S5ZU4F.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/SwiftUICore-6BVBSTYQLHG8NU9S4YVPIN279.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/QuartzCore-2EXG8CLXBFL5LDOFY28S6H6H3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/AVFAudio-6A30MB6SQ95H48EC7Q3CU1DOP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreImage-1L7FYKFLLUVT0C27YJXPZQ5IG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/SwiftUICore-DIHKK9EPRHHXZFCBYKTCZXKJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/CoreMedia-3NIYH1R91NPHVIREDDT7T13QU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/UIKit-8VFHT2137VTM81U0U7AROUHGL.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/MediaToolbox-ADBUJOEO3I104KW2KCUQD4Z1D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/AVFAudio-1LAQNDX0D0EZS0IIK7A4J3YH8.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/AVFoundation-46P1BQBA09P8BE1U2BESOFOK6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/MediaToolbox-7RNFK4W0RVK6FXM6WT7O0N3E1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/SwiftUI-3Y82L72HC8V1Y9R3FGZSJ3J5O.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/MapKit-F2IYYXQW99Z95T8SOYXTC9RCD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/AVFoundation-DPULYD4RVN10IN1E3AEUA3TNU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/SwiftUI-HHVSC0DRWIXLL7FKIMZU7KCC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/MapKit-2ZJISBPEG52QNHJ2O1ISUIE0H.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Photos-1WLC0HSJVDLA706RAPZER8SFE.pcm
+
+RegisterExecutionPolicyException /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.o (in target 'Nucleo' from project 'Nucleo')
+    cd /Users/runner/work/copiloto/copiloto/Nucleo
+    builtin-RegisterExecutionPolicyException /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Nucleo.o
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/PhotosUI-Y2VFFIP13LF6QV1V52DXY5Z4.pcm
+
+ProcessInfoPlistFile /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Info.plist /Users/runner/work/copiloto/copiloto/Info.plist (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-infoPlistUtility /Users/runner/work/copiloto/copiloto/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/assetcatalog_generated_info.plist -o /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Info.plist
+
+Ld /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -install_name @rpath/Copiloto.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto_dependency_info.dat -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+Ld /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -install_name @rpath/Copiloto.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto_dependency_info.dat -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/__preview.dylib
+
+CpResource /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/postos.bin /Users/runner/work/copiloto/copiloto/App/Recursos/postos.bin (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/copiloto/copiloto/App/Recursos/postos.bin /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app
+
+CreateUniversalBinary /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/__preview.dylib normal arm64\ x86_64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/__preview.dylib /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/__preview.dylib -output /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/__preview.dylib
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ Copiloto (in target 'Copiloto' from project 'Copiloto')
+EmitSwiftModule normal x86_64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+CpResource /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/enderecos.txt /Users/runner/work/copiloto/copiloto/App/Recursos/enderecos.txt (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/copiloto/copiloto/App/Recursos/enderecos.txt /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app
+
+CpResource /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/avisos.bin /Users/runner/work/copiloto/copiloto/App/Recursos/avisos.bin (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/copiloto/copiloto/App/Recursos/avisos.bin /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app
+
+SwiftCompile normal x86_64 Compiling\ Registro.swift,\ TelaAjustes.swift,\ TelaMapas.swift,\ TelaPasseios.swift /Users/runner/work/copiloto/copiloto/App/Registro.swift /Users/runner/work/copiloto/copiloto/App/TelaAjustes.swift /Users/runner/work/copiloto/copiloto/App/TelaMapas.swift /Users/runner/work/copiloto/copiloto/App/TelaPasseios.swift (in target 'Copiloto' from project 'Copiloto')
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/Registro.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/TelaAjustes.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/TelaMapas.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/TelaPasseios.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 Compiling\ TelaRota.swift,\ Transmissor.swift,\ Voz.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/copiloto/copiloto/App/TelaRota.swift /Users/runner/work/copiloto/copiloto/App/Transmissor.swift /Users/runner/work/copiloto/copiloto/App/Voz.swift /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Copiloto' from project 'Copiloto')
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/TelaRota.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/Transmissor.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/Voz.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Photos-9VQG137JAW24ORLJGFUXCVZRN.pcm
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for Copiloto (in target 'Copiloto' from project 'Copiloto')
+
+SwiftDriver\ Compilation\ Requirements Copiloto normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Copiloto -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-generated-files.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-own-target-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto-f7b78ced6f7aede1d011f95b1db760de-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-project-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-Swift.h -working-directory /Users/runner/work/copiloto/copiloto -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/PhotosUI-82H94NHY1BFD5C4JKW2NBI23.pcm
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftmodule (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftmodule /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftdoc (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftdoc /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.abi.json (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.abi.json /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftsourceinfo (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftsourceinfo /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Copiloto (in target 'Copiloto' from project 'Copiloto')
+
+EmitSwiftModule normal arm64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 Compiling\ Registro.swift,\ TelaAjustes.swift,\ TelaMapas.swift,\ TelaPasseios.swift /Users/runner/work/copiloto/copiloto/App/Registro.swift /Users/runner/work/copiloto/copiloto/App/TelaAjustes.swift /Users/runner/work/copiloto/copiloto/App/TelaMapas.swift /Users/runner/work/copiloto/copiloto/App/TelaPasseios.swift (in target 'Copiloto' from project 'Copiloto')
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/Registro.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/TelaAjustes.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/TelaMapas.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/TelaPasseios.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Copiloto (in target 'Copiloto' from project 'Copiloto')
+
+SwiftDriver\ Compilation\ Requirements Copiloto normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Copiloto -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-generated-files.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-own-target-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto-f7b78ced6f7aede1d011f95b1db760de-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-project-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-Swift.h -working-directory /Users/runner/work/copiloto/copiloto -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling TelaRota.swift, Transmissor.swift, Voz.swift, GeneratedAssetSymbols.swift (in target 'Copiloto' from project 'Copiloto')
+
+SwiftCompile normal arm64 Compiling\ Cena.swift,\ Central.swift,\ CopilotoApp.swift,\ Estilo.swift,\ Mapa.swift /Users/runner/work/copiloto/copiloto/App/Cena.swift /Users/runner/work/copiloto/copiloto/App/Central.swift /Users/runner/work/copiloto/copiloto/App/CopilotoApp.swift /Users/runner/work/copiloto/copiloto/App/Estilo.swift /Users/runner/work/copiloto/copiloto/App/Mapa.swift (in target 'Copiloto' from project 'Copiloto')
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/Cena.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/Central.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/CopilotoApp.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/Estilo.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/Mapa.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/Copiloto-Swift.h /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-Swift.h /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-Swift.h (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-Swift.h -arch x86_64 /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-Swift.h -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/Copiloto-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling Cena.swift, Central.swift, CopilotoApp.swift, Estilo.swift, Mapa.swift (in target 'Copiloto' from project 'Copiloto')
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftmodule (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftmodule /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftdoc (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftdoc /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.abi.json (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.abi.json /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftsourceinfo (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftsourceinfo /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ TelaRota.swift,\ Transmissor.swift,\ Voz.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/copiloto/copiloto/App/TelaRota.swift /Users/runner/work/copiloto/copiloto/App/Transmissor.swift /Users/runner/work/copiloto/copiloto/App/Voz.swift /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Copiloto' from project 'Copiloto')
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/TelaRota.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/Transmissor.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/App/Voz.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal arm64 /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling TelaRota.swift, Transmissor.swift, Voz.swift, GeneratedAssetSymbols.swift (in target 'Copiloto' from project 'Copiloto')
+
+SwiftCompile normal x86_64 Compiling\ Cena.swift,\ Central.swift,\ CopilotoApp.swift,\ Estilo.swift,\ Mapa.swift /Users/runner/work/copiloto/copiloto/App/Cena.swift /Users/runner/work/copiloto/copiloto/App/Central.swift /Users/runner/work/copiloto/copiloto/App/CopilotoApp.swift /Users/runner/work/copiloto/copiloto/App/Estilo.swift /Users/runner/work/copiloto/copiloto/App/Mapa.swift (in target 'Copiloto' from project 'Copiloto')
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/Cena.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/Central.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/CopilotoApp.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/Estilo.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/copiloto/copiloto/App/Mapa.swift (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Registro.swift, TelaAjustes.swift, TelaMapas.swift, TelaPasseios.swift (in target 'Copiloto' from project 'Copiloto')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Registro.swift, TelaAjustes.swift, TelaMapas.swift, TelaPasseios.swift (in target 'Copiloto' from project 'Copiloto')
+
+SwiftDriver\ Compilation Copiloto normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Copiloto -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-generated-files.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-own-target-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto-f7b78ced6f7aede1d011f95b1db760de-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-project-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-Swift.h -working-directory /Users/runner/work/copiloto/copiloto -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/Copiloto.debug.dylib normal arm64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.LinkFileList -install_name @rpath/Copiloto.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.swiftmodule @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto-linker-args.resp -Wl,-no_warn_duplicate_libraries -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/Copiloto.debug.dylib -Xlinker -add_ast_path -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo.swiftmodule @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/arm64/Nucleo-linker-args.resp
+
+ConstructStubExecutorLinkFileList /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-ExecutorLinkFileList-normal-arm64.txt (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    construct-stub-executor-link-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/Copiloto.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Copiloto' from project 'Copiloto')
+
+Ld /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/Copiloto normal arm64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/Copiloto.debug.dylib -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/Copiloto
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Cena.swift, Central.swift, CopilotoApp.swift, Estilo.swift, Mapa.swift (in target 'Copiloto' from project 'Copiloto')
+
+SwiftDriver\ Compilation Copiloto normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Copiloto -Onone @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/copiloto/copiloto/ds/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/copiloto/copiloto/ds/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/copiloto/copiloto/ds/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-generated-files.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-own-target-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto-f7b78ced6f7aede1d011f95b1db760de-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-project-headers.hmap -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-Swift.h -working-directory /Users/runner/work/copiloto/copiloto -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/Copiloto.debug.dylib normal x86_64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.LinkFileList -install_name @rpath/Copiloto.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.swiftmodule @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto-linker-args.resp -Wl,-no_warn_duplicate_libraries -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/Copiloto.debug.dylib -Xlinker -add_ast_path -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo.swiftmodule @/Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Nucleo.build/Debug-iphonesimulator/Nucleo.build/Objects-normal/x86_64/Nucleo-linker-args.resp
+
+CreateUniversalBinary /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Copiloto.debug.dylib normal arm64\ x86_64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/Copiloto.debug.dylib /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/Copiloto.debug.dylib -output /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Copiloto.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-ExecutorLinkFileList-normal-x86_64.txt (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    construct-stub-executor-link-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/Copiloto.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'Copiloto' from project 'Copiloto')
+
+Ld /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/Copiloto normal x86_64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/Copiloto.debug.dylib -o /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/Copiloto
+
+CreateUniversalBinary /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Copiloto normal arm64\ x86_64 (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Binary/Copiloto /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Binary/Copiloto -output /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Copiloto
+
+CopySwiftLibs /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Copiloto.debug.dylib --scan-folder /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Frameworks --scan-folder /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/PlugIns --scan-folder /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/SystemExtensions --scan-folder /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.70MTvr/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.70MTvr/Metal.xctoolchain --module-name Copiloto --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.gustavo.copiloto --output /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app --target-triple arm64-apple-ios17.0-simulator --target-triple x86_64-apple-ios17.0-simulator --binary-file /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Copiloto --dependency-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto_dependency_info.dat --dependency-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto_dependency_info.dat --stringsdata-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.SwiftFileList --source-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.SwiftFileList --metadata-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/arm64/Copiloto.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Objects-normal/x86_64/Copiloto.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-02 00:29:31.695 appintentsmetadataprocessor[5641:19752] Starting appintentsmetadataprocessor export
+2027-01-02 00:29:31.701 appintentsmetadataprocessor[5641:19752] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Info.plist --temp-dir-path /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/ssu --bundle-id com.gustavo.copiloto --product-path /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app --extracted-metadata-path /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Metadata.appintents --metadata-file-list /Users/runner/work/copiloto/copiloto/ds/Build/Intermediates.noindex/Copiloto.build/Debug-iphonesimulator/Copiloto.build/Copiloto.DependencyMetadataFileList --source-file /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app/Info.plist --archive-ssu-assets
+2027-01-02 00:29:31.738 appintentsnltrainingprocessor[5642:19753] Parsing options for appintentsnltrainingprocessor
+2027-01-02 00:29:31.739 appintentsnltrainingprocessor[5642:19753] Starting AppIntents SSU YAML Generation
+2027-01-02 00:29:31.739 appintentsnltrainingprocessor[5642:19753] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-RegisterExecutionPolicyException /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app
+
+Validate /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    builtin-validationUtility /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app (in target 'Copiloto' from project 'Copiloto')
+    cd /Users/runner/work/copiloto/copiloto
+    /usr/bin/touch -c /Users/runner/work/copiloto/copiloto/ds/Build/Products/Debug-iphonesimulator/Copiloto.app
+
+** BUILD SUCCEEDED **
+
