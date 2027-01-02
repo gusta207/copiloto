@@ -5,7 +5,7 @@ public final class Locutor {
     /// Segundos entre a posição real e a pessoa ouvir a primeira palavra (GPS + fone).
     private static let atraso = 1.5
     private var manobra = -1, etapa = 0, avisoAnterior = -1, estado: Pacote.Estado?
-    private var ultimaBronca = 0.0, ultimaFora = 0.0
+    private var ultimaBronca = 0.0, ultimaFora = -100.0, ultimoRecalculo = -100.0, saiu = 0.0
 
     public struct Fala: Equatable { public let texto: String; public let urgente: Bool }
     public init() {}
@@ -16,14 +16,20 @@ public final class Locutor {
         estado = p.estado
         if p.estado == .livre { return avisos(p, agora, false) }
         if p.estado != .navegando {
-            if p.estado == .foraDaRota && (antes != p.estado || agora - ultimaFora > 30) {
+            if p.estado == .foraDaRota {
+                // Espera uns segundos, porque o caminho novo costuma chegar antes; parado, fica quieto.
+                if antes != p.estado { saiu = agora; manobra = -1 }
+                if agora - saiu < 6 || agora - ultimaFora < 60 || p.velocidade < 5 { return nil }
                 ultimaFora = agora
-                return Fala(texto: "Sem internet para recalcular. A rota está a \(Locutor.metros(Double(p.metros))), \(lado(p.angulo))", urgente: true)
+                return Fala(texto: "Você saiu da rota. Ela está a \(Locutor.metros(Double(p.metros))), \(lado(p.angulo))", urgente: true)
             }
             if antes == p.estado { return nil }
             manobra = -1
             switch p.estado {
-            case .recalculando: return Fala(texto: "Recalculando", urgente: true)
+            case .recalculando:
+                if agora - ultimoRecalculo < 60 { return nil }
+                ultimoRecalculo = agora
+                return Fala(texto: "Recalculando", urgente: true)
             case .chegou: return Fala(texto: "Você chegou", urgente: true)
             case .pausado: return Fala(texto: "Rota pausada", urgente: true)
             case .semGps: return Fala(texto: "Sem sinal de GPS", urgente: false)

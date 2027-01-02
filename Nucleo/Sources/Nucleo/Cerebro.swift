@@ -13,6 +13,8 @@ public protocol Aparelho: AnyObject {
     func gps(_ m: ModoGps)
     func localizar() async -> Leitor?
     func bloco(_ c: Cartografo.Chave) async throws -> [UInt8]
+    /// Este pedaço do mapa já está guardado?
+    func temBloco(_ c: Cartografo.Chave) -> Bool
     func falar(_ t: String, urgente: Bool)
     func enviar(_ p: Pacote)
     func mapa(_ v: Viagem?, _ b: [UInt8]?)
@@ -33,7 +35,7 @@ public final class Cerebro {
 
     private unowned let a: Aparelho
     private var locutor = Locutor(), parada = Parada(), interditadas: [Interdicao] = [], depois: Ponto?
-    private var fimRecado = -1.0, ultimaPosicao = 0.0, ultimoRecalculo = -100.0, ultimoSalvo = 0.0, fim: Double?
+    private var fimRecado = -1.0, ultimaPosicao = 0.0, ultimoRecalculo = -100.0, recalculos = 0, recalculouEm: Ponto?, ultimoSalvo = 0.0, fim: Double?
     private var simulados = 0.0, seguindo = 0, sessao: Int
     private var centroLivre: Ponto?, baixandoLivre = false, mapaIncompleto = false, tentativaMapa = 0.0, blocosLivres = -1
     private var escrito = (trecho: 0, ponto: 0), ultimaEscrita = 0.0
@@ -170,8 +172,30 @@ public final class Cerebro {
                 eu.viagem = nova
                 eu.publicar(nova, b)
             }
-            if c.faltam.isEmpty, let eu = self, eu.viagem?.rota === r { eu.mapaSituacao = "Mapa completo, funciona sem internet"; eu.a.mudou() }
+            if c.faltam.isEmpty { await self?.baixarLados(r) }
         }
+    }
+
+    /// Com a rota pronta, guarda as ruas dos lados dela: é com elas que o caminho é refeito sem internet.
+    private func baixarLados(_ r: Rota) async {
+        var falta = Cartografo.lados(r).filter { !a.temBloco($0) }, falhas = 0
+        let total = falta.count
+        while !falta.isEmpty && falhas < 30 {
+            guard viagem?.rota === r else { return }
+            mapaSituacao = "Mapa da rota pronto. Baixando as ruas dos lados: \(total - falta.count) de \(total)"
+            a.mudou()
+            let tarefas = falta.prefix(6).map { k in Task { _ = try? await a.bloco(k) } }
+            for t in tarefas { await t.value }
+            let antes = falta.count
+            falta = falta.filter { !a.temBloco($0) }
+            if falta.count == antes {
+                falhas += 1
+                mapaSituacao = "Mapa da rota pronto. Faltam ruas dos lados; tentando de novo..."
+                a.mudou()
+                await rede.esperar(20)
+            }
+        }
+        if viagem?.rota === r { mapaSituacao = falta.isEmpty ? "Pronto para rodar sem internet" : "Mapa da rota pronto, sem todas as ruas dos lados"; a.mudou() }
     }
 
     /// Até tantos blocos, seis de cada vez; para no primeiro lote em que nada veio.
@@ -281,12 +305,12 @@ public final class Cerebro {
             _ = m.atualizar(p, 5)
             ultimaPosicao = a.agora
         }
-        var p = m.fora && semInternet && !pausada ? m.pacoteFora(kmh: kmh, minuto: minuto(), rumo: rumo) : m.pacote(kmh: pausada ? 0 : kmh, minuto: minuto())
+        var p = m.fora && !pausada ? m.pacoteFora(kmh: kmh, minuto: minuto(), rumo: rumo) : m.pacote(kmh: pausada ? 0 : kmh, minuto: minuto())
         if pausada {
             p.estado = .pausado
             p.rua = depois != nil && m.chegou ? "Posto. À direita: seguir" : pausaAutomatica ? "Pausa automática" : ""
         } else if !m.chegou {
-            if a.agora - ultimaPosicao > 8 { p.estado = .semGps } else if recalculando && !semInternet { p.estado = .recalculando }
+            if a.agora - ultimaPosicao > 8 { p.estado = .semGps } else if recalculando && !semInternet && a.agora - ultimoRecalculo > 1.5 { p.estado = .recalculando }
         }
         p.sessao = v.sessao
         p.x = arredonda(v.x(m.posicao)); p.y = arredonda(v.y(m.posicao))
@@ -350,22 +374,24 @@ public final class Cerebro {
         }
         if !saiu {
             semInternet = false
+            if m.progresso > 150 { recalculos = 0 }
             // Fala na hora em que a posição chega, sem esperar o próximo segundo.
             if ultimo?.estado == .navegando, let p = montar() { falar(p) }
             return
         }
-        if recalculando || a.agora - ultimoRecalculo < 10 { return }
+        // Parado no mesmo lugar, o caminho já mostrado continua valendo. Se a pessoa segue para outro lado de propósito, refaz com mais calma.
+        if recalculando || a.agora - ultimoRecalculo < (recalculos < 3 ? 10 : 20) || anda < 4 && !semInternet && recalculouEm.map({ Ponto.metros($0, l.onde) < 30 }) ?? false { return }
         recalculando = true
         ultimoRecalculo = a.agora
         let r = kmh > 8 ? rumo : nil, evitar = interditadas
         Task { [weak self] in
             guard let eu = self else { return }
-            let nova = try? await eu.rede.rota(l.onde, v.destino, rumo: r, evitar: evitar)
+            let achou = await eu.rede.achar(l.onde, v.destino, rumo: r, evitar: evitar, antiga: m.rota, antes: anda > 8 ? Double(anda) : 0), nova = achou?.rota
             eu.recalculando = false
-            eu.a.anotar(nova.map { "recalculou \(Int($0.total)) m" } ?? "recalcular falhou")
+            eu.a.anotar(achou.map { "recalculou \(Int($0.rota.total)) m\($0.aqui ? ", sem internet" : "")" } ?? "recalcular falhou")
             guard let atual = eu.viagem, atual.sessao == v.sessao, eu.motor === m, m.fora || virou else { return } // encerrou ou voltou sozinho à rota
             eu.semInternet = nova == nil
-            if let n = nova { eu.trocarRota(atual, n) } else if m.contramao { eu.responder("Sentido contrário. Faça o retorno") }
+            if let n = nova { eu.recalculos += 1; eu.recalculouEm = l.onde; eu.trocarRota(atual, n) } else if m.contramao { eu.responder("Sentido contrário. Faça o retorno") }
         }
     }
 
@@ -441,16 +467,16 @@ public final class Cerebro {
             guard let l = await eu.a.localizar() else { eu.recalculando = false; eu.responder("Sem sinal de GPS"); return }
             let r = l.velocidade ?? 0 > 2.5 ? l.rumo.map { resto(arredonda($0), 360) } : nil
             var melhor: Rota?, destino = para
-            if let p = para { melhor = try? await eu.rede.rota(l.onde, p, rumo: r, evitar: evitar) }
+            if let p = para { melhor = await eu.rede.achar(l.onde, p, rumo: r, evitar: evitar, prazo: 6)?.rota }
             else {
                 for p in Avisos.postos(eu.postos, l.onde, 3) { // o mais perto em linha reta pode estar do outro lado do rio
                     if melhor != nil { await eu.rede.esperar(1) }
-                    guard let x = try? await eu.rede.rota(l.onde, p, rumo: r, evitar: evitar) else { break }
+                    guard let x = await eu.rede.achar(l.onde, p, rumo: r, evitar: evitar)?.rota else { continue }
                     if x.segundos < melhor?.segundos ?? .infinity { melhor = x; destino = p }
                 }
             }
             eu.recalculando = false
-            guard let rota = melhor, let d = destino else { eu.responder(para == nil ? "Posto não encontrado ou sem internet" : "Sem internet para calcular"); return }
+            guard let rota = melhor, let d = destino else { eu.responder(para == nil ? "Não achei um posto por perto" : "Sem internet e sem o mapa daqui"); return }
             if let v = eu.viagem, !v.livre {
                 if !manter { eu.depois = nil } else if para == nil && eu.depois == nil { eu.depois = v.destino }
                 v.destino = d

@@ -22,15 +22,24 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
     override init() {
         let casa = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent(Cena.pasta)
         cofre = Cofre(casa)
-        cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("mapa")
-        try? FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+        // Fora da pasta que o iPhone limpa sozinho: sem internet, estes blocos são o mapa.
+        var pasta = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("ruas"), semCopia = URLResourceValues()
+        let antiga = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("mapa")
+        if !FileManager.default.fileExists(atPath: pasta.path) {
+            try? FileManager.default.createDirectory(at: pasta.deletingLastPathComponent(), withIntermediateDirectories: true)
+            if (try? FileManager.default.moveItem(at: antiga, to: pasta)) == nil { try? FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
+        }
+        semCopia.isExcludedFromBackup = true
+        try? pasta.setResourceValues(semCopia)
+        cache = pasta
         let c = URLSessionConfiguration.default
         c.timeoutIntervalForRequest = 15
         c.httpAdditionalHeaders = ["User-Agent": "Copiloto/0.1 (projeto pessoal iPhone)"]
         internet = URLSession(configuration: c)
         UserDefaults.standard.register(defaults: ["gravarPasseios": true, "esconderPontas": true])
         super.init()
-        let rede = Rede(baixar: { [internet] u in try await Central.baixar(internet, u) }, esperar: { s in try? await Task.sleep(for: .seconds(s)) })
+        let rede = Rede(baixar: { [internet] u in try await Central.baixar(internet, u) }, esperar: { s in try? await Task.sleep(for: .seconds(s)) },
+                        malha: Malha { [pasta] c in (try? Data(contentsOf: pasta.appendingPathComponent(Central.arquivo(c)))).map { [UInt8]($0) } })
         cerebro = Cerebro(self, cofre: cofre, rede: rede, avisos: Central.recurso("avisos", "bin"), postos: Central.recurso("postos", "bin"))
         gerente.delegate = self
         gerente.activityType = .automotiveNavigation
@@ -106,16 +115,21 @@ final class Central: NSObject, ObservableObject, Aparelho, @preconcurrency CLLoc
         return nil
     }
 
+    nonisolated static func arquivo(_ c: Cartografo.Chave) -> String { "\(c.z)_\(c.x)_\(c.y).pbf" }
+    func temBloco(_ c: Cartografo.Chave) -> Bool { FileManager.default.fileExists(atPath: cache.appendingPathComponent(Central.arquivo(c)).path) }
+
     func bloco(_ c: Cartografo.Chave) async throws -> [UInt8] {
-        let f = cache.appendingPathComponent("\(c.z)_\(c.x)_\(c.y).pbf")
-        if let d = try? Data(contentsOf: f) { return [UInt8](d) }
+        let f = cache.appendingPathComponent(Central.arquivo(c)), guardado = try? Data(contentsOf: f)
+        // Depois de dois meses, com internet, troca por um mais novo; sem ela, o antigo serve.
+        let idade = (try? FileManager.default.attributesOfItem(atPath: f.path)[.modificationDate] as? Date).map { Date().timeIntervalSince($0) } ?? 0
+        if let d = guardado, idade < 60 * 86400 { return [UInt8](d) }
         if modelo == nil { let r = cerebro.rede; modelo = Task { try await r.modeloDosBlocos() } }
         do {
             let m = try await modelo!.value
             let d = try await Central.baixar(internet, m.replacingOccurrences(of: "{z}", with: "\(c.z)").replacingOccurrences(of: "{x}", with: "\(c.x)").replacingOccurrences(of: "{y}", with: "\(c.y)"))
-            try? d.write(to: f)
+            try? d.write(to: f, options: .atomic)
             return [UInt8](d)
-        } catch { modelo = nil; throw error }
+        } catch { modelo = nil; if let d = guardado { return [UInt8](d) }; throw error }
     }
 
     /// Parado, o iPhone para de mandar posição; por até 4 minutos, a última é repetida para não parecer falta de sinal.

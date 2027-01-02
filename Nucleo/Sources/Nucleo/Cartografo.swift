@@ -33,6 +33,15 @@ public final class Cartografo {
         return Chave(x: Int(((p.lon + 180) / 360 * n).rounded(.down)), y: Int(((1 - log(tan(.pi / 4 + rad(p.lat) / 2)) / .pi) / 2 * n).rounded(.down)), z: z)
     }
 
+    /// As ruas dos lados, para recalcular sem internet: 3 km de cada lado da rota e 6 km em volta da saída e do destino.
+    static func lados(_ r: Rota) -> [Chave] {
+        var tem = Set<Chave>(), l: [Chave] = [], m = 0.0
+        func por(_ p: Ponto, _ raio: Double) { for c in Regiao.blocos(p, raio, zoom) where tem.insert(c).inserted { l.append(c) } }
+        por(r.ponto(0), 6000); por(r.ponto(r.total), 6000)
+        while m < r.total && l.count < 500 { por(r.ponto(m), 3000); m += 1500 }
+        return l
+    }
+
     public var faltam: [Chave] { querer.filter { blocos[$0] == nil } }
     public var prontos: Int { blocos.count }
 

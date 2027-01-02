@@ -7,7 +7,9 @@ public struct Rede {
     public struct SemRota: Error { public init() {} }
     public let baixar: (String) async throws -> Data
     public let esperar: (Double) async -> Void
-    public init(baixar: @escaping (String) async throws -> Data, esperar: @escaping (Double) async -> Void) { self.baixar = baixar; self.esperar = esperar }
+    /// As ruas guardadas no aparelho, para calcular sem internet.
+    public let malha: Malha?
+    public init(baixar: @escaping (String) async throws -> Data, esperar: @escaping (Double) async -> Void, malha: Malha? = nil) { self.baixar = baixar; self.esperar = esperar; self.malha = malha }
 
     public static func n(_ v: Double, _ casas: Int) -> String { String(format: "%.\(casas)f", locale: Locale(identifier: "en_US_POSIX"), v) }
 
@@ -42,8 +44,24 @@ public struct Rede {
         return primeira
     }
 
-    /// Até 3 caminhos para a prévia, do mais rápido ao mais lento.
-    public func caminhos(_ de: Ponto, _ para: Ponto) async throws -> [Rota] { Array(try await pedir([de, para], nil, true).sorted { $0.segundos < $1.segundos }.prefix(3)) }
+    /// A rota da internet ou, se ela não responder logo, a calculada aqui mesmo.
+    public func achar(_ de: Ponto, _ para: Ponto, rumo: Int? = nil, evitar: [Interdicao] = [], antiga: Rota? = nil, antes: Double = 0, prazo: Double = 4) async -> (rota: Rota, aqui: Bool)? {
+        let rede = Task { try? await rota(de, para, rumo: rumo, evitar: evitar) }
+        guard let m = malha else { return await rede.value.map { ($0, false) } }
+        let local = Task { await m.rota(de, para, rumo: rumo, evitar: evitar.map(\.onde), antiga: antiga, antes: antes) }
+        let (respostas, aviso) = AsyncStream<Rota?>.makeStream(), espera = esperar
+        Task { aviso.yield(await rede.value) }
+        Task { await espera(prazo); aviso.yield(nil) }
+        for await r in respostas { if let r { return (r, false) }; break }
+        if let r = await local.value { rede.cancel(); return (r, true) }
+        return await rede.value.map { ($0, false) }
+    }
+
+    /// Até 3 caminhos para a prévia, do mais rápido ao mais lento. Sem internet, um só.
+    public func caminhos(_ de: Ponto, _ para: Ponto) async throws -> [Rota] {
+        do { return Array(try await pedir([de, para], nil, true).sorted { $0.segundos < $1.segundos }.prefix(3)) }
+        catch { if let r = await malha?.rota(de, para) { return [r] }; throw error }
+    }
 
     private func pedir(_ p: [Ponto], _ rumo: Int?, _ alternativas: Bool) async throws -> [Rota] {
         let u = "/route/v1/driving/" + p.map { Rede.n($0.lon, 6) + "," + Rede.n($0.lat, 6) }.joined(separator: ";")
